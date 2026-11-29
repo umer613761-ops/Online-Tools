@@ -4668,6 +4668,70 @@ html.dark-mode .wr-report-issue a:hover span { color: #ffffff !important; }
   }
 }
 </style>
+<style id="wrenchoo-sidebar-full-theme-compatibility">
+@media screen and (min-width: 1024px) {
+  /* Light mode: blend the sidebar surface into the page background. */
+  html:not(.dark):not(.dark-mode):not([data-theme="dark"]) body:not(.dark):not(.dark-mode):not([data-theme="dark"]) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar,
+  body:not(.dark):not(.dark-mode):not([data-theme="dark"]) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar {
+    background-color: #f3f5f7 !important;
+    border-color: #d5dce4 !important;
+    color: #263548 !important;
+  }
+  html:not(.dark):not(.dark-mode):not([data-theme="dark"]) body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link,
+  body:not(.dark):not(.dark-mode):not([data-theme="dark"]) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link {
+    color: #263548 !important;
+  }
+  html:not(.dark):not(.dark-mode):not([data-theme="dark"]) body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover,
+  body:not(.dark):not(.dark-mode):not([data-theme="dark"]) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover {
+    background-color: #e5ebf1 !important;
+    color: #176b3b !important;
+  }
+  html:not(.dark):not(.dark-mode):not([data-theme="dark"]) body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active,
+  body:not(.dark):not(.dark-mode):not([data-theme="dark"]) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active {
+    background-color: #d9eddf !important;
+    color: #176b3b !important;
+  }
+
+  /* Dark mode: support every theme flag used by the site. */
+  html.dark body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar,
+  body.dark main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar,
+  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar,
+  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar,
+  html[data-theme="dark"] body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar,
+  body[data-theme="dark"] main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar {
+    background-color: #212324 !important;
+    border-color: #4a5055 !important;
+    color: #e8edf2 !important;
+  }
+  html.dark body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link,
+  body.dark main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link,
+  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link,
+  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link,
+  html[data-theme="dark"] body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link,
+  body[data-theme="dark"] main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link {
+    background-color: transparent !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover,
+  body.dark main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover,
+  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover,
+  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover,
+  html[data-theme="dark"] body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover,
+  body[data-theme="dark"] main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover {
+    background-color: #303638 !important;
+    color: #a7e6bb !important;
+  }
+  html.dark body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active,
+  body.dark main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active,
+  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active,
+  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active,
+  html[data-theme="dark"] body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active,
+  body[data-theme="dark"] main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active {
+    background-color: #214331 !important;
+    color: #a6e3b9 !important;
+  }
+}
+</style>
 </head>
 <body>
 <div id="wrenchoo-mobile-app-header">
@@ -4728,7 +4792,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <a class="category-link active" href="index.html?category=image">Image Tools</a>
 </div>
 </nav>
-<main>
+<main class="wrenchoo-left-tool-layout"><nav aria-label="Image tools" class="wrenchoo-desktop-left-tool-sidebar"><a class="wrenchoo-sidebar-link" href="image-compressor.html">Compressor</a><a class="wrenchoo-sidebar-link" href="image-converter.html">Converter</a><a class="wrenchoo-sidebar-link" href="image-cropper.html">Cropper</a><a class="wrenchoo-sidebar-link" href="image-resizer.html">Image Resizer</a><a class="wrenchoo-sidebar-link" href="image-rotator.html">Image Rotator</a><a class="wrenchoo-sidebar-link" href="image-metadata-remover.html">Remove Metadata</a><a aria-current="page" class="wrenchoo-sidebar-link active" href="image-upscaler.html">Image Upscaler</a><a class="wrenchoo-sidebar-link" href="blur-censorship-tool.html">Blur Tool</a><a class="wrenchoo-sidebar-link" href="image-watermark.html">Watermark</a><a class="wrenchoo-sidebar-link" href="change-image-dpi.html">Change DPI</a><a class="wrenchoo-sidebar-link" href="image-pixelate.html">Image Pixelate</a><a class="wrenchoo-sidebar-link" href="image-grayscale.html">Image Grayscale</a></nav>
 <div class="tn-mobile-stack-layout" style="display: block;   align-items: start; width: 100%; max-width: none; margin: 0 auto; padding: 28px 22px 60px;"><div class="tn-ad-left-column"><!-- ========================================
              IMAGE TOOL NAVIGATION
         ========================================= -->
@@ -4753,6 +4817,19 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 <input accept="image/*" class="tn-image-file-input" id="tnImageFileInput" type="file"/>
 </div>
+
+<div class="wr-device-privacy-message" aria-label="File privacy information">
+  <div class="wr-device-privacy-heading">
+    <span class="wr-device-privacy-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"></path>
+        <path d="m8.5 12 2.2 2.2 4.8-4.8"></path>
+      </svg>
+    </span>
+    <span>Your files never leave your device</span>
+  </div>
+  <p>Your privacy matters. Files are processed securely on your device.</p>
+</div>
 <div class="wr-report-issue"><a class="wr-report-issue-link" href="#wrenchoo-report-modal"><span aria-hidden="true">⚑</span> Report an Issue</a></div>
 </div>
 <!-- ADVERTISEMENT -->
@@ -4769,6 +4846,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <button aria-label="4 stars" aria-pressed="false" class="wr-rating-star" data-rating="4" type="button">★</button>
 <button aria-label="5 stars" aria-pressed="false" class="wr-rating-star" data-rating="5" type="button">★</button>
 </div>
+<p class="wr-rating-feedback-line">Your feedback helps us improve.</p>
 <button aria-expanded="false" class="wr-rating-write" type="button">Write a review</button>
 </div>
 <div aria-live="polite" class="wr-ratings-summary"></div>
@@ -5569,8 +5647,6 @@ html.dark-mode main .tool-description {
   }
 }
 </style>
-
-
 <script id="wrenchoo-image-ad-zoom-final">
 (function () {
   function updateImageAdLayout() {
@@ -8277,6 +8353,1120 @@ html.dark-mode nav.category-nav .category-link.active::after {
   }
 }
 </style>
+<style id="wrenchoo-hide-image-tool-links-desktop-final">
+/* Hide the image-tool shortcut row on desktop only. Mobile navigation is preserved. */
+@media screen and (min-width: 768px) {
+  html body:has(nav.tn-tool-category-bar) nav.tn-tool-category-bar,
+  html body:has(nav.tn-tool-category-bar) .tn-tool-category-bar,
+  html body:has(nav.tn-tool-category-bar) .tn-tool-category-list,
+  html body:has(nav.tn-tool-category-bar) .tn-tool-category-link {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+</style>
+<style id="wrenchoo-image-heading-typography-desktop-match">
+@media screen and (min-width: 768px) {
+  html.dark-mode body h1.wrenchoo-desktop-heading-old.wr-fill-heading-style,
+  html:not(.dark-mode) body h1.wrenchoo-desktop-heading-old.wr-fill-heading-style {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 54px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -1.35px !important;
+    font-weight: 780 !important;
+    font-kerning: normal !important;
+    text-wrap: balance !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+  }
+}
+</style>
+<style id="wrenchoo-sidebar-links-visible-fix">
+.wrenchoo-desktop-left-tool-sidebar { display: none !important; }
+@media screen and (min-width: 1024px) {
+  body main.wrenchoo-left-tool-layout {
+    display: grid !important;
+    grid-template-columns: 260px minmax(0,1fr) !important;
+    gap: 32px !important;
+    align-items: start !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 32px 36px 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 260px !important;
+    min-width: 260px !important;
+    max-width: 260px !important;
+    min-height: 180px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 14px 12px !important;
+    border: 1px solid #8793a1 !important;
+    border-radius: 16px !important;
+    background: #eef2f7 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    height: auto !important;
+    margin: 0 0 4px 0 !important;
+    padding: 10px 12px !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+    color: #243244 !important;
+    font: 500 14px/1.35 Arial, sans-serif !important;
+    text-decoration: none !important;
+    list-style: none !important;
+    box-sizing: border-box !important;
+  }
+  body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover {
+    background: #dce6ef !important;
+    color: #176b3b !important;
+  }
+  body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active {
+    background: #d9eddf !important;
+    color: #176b3b !important;
+    font-weight: 700 !important;
+  }
+  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar,
+  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar,
+  html[data-theme="dark"] body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar {
+    background: #1b2734 !important;
+    border-color: #64748b !important;
+  }
+  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link,
+  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link,
+  html[data-theme="dark"] body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link {
+    color: #e2e8f0 !important;
+  }
+  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover,
+  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover,
+  html[data-theme="dark"] body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover {
+    background: #293b4d !important;
+    color: #a7e6bb !important;
+  }
+  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active,
+  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active,
+  html[data-theme="dark"] body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active {
+    background: #214331 !important;
+    color: #a6e3b9 !important;
+  }
+  body main.wrenchoo-left-tool-layout nav.tn-tool-category-bar { display: none !important; }
+  body main.wrenchoo-left-tool-layout > :not(nav.wrenchoo-desktop-left-tool-sidebar) {
+    grid-column: 2 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>
+<style id="wrenchoo-image-right-column-final">
+@media screen and (min-width: 1024px) {
+  html body main.wrenchoo-left-tool-layout {
+    display: grid !important;
+    grid-template-columns: 260px minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    grid-auto-flow: row !important;
+    column-gap: 32px !important;
+    row-gap: 0 !important;
+    align-items: start !important;
+    justify-items: stretch !important;
+    width: calc(100% - 72px) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 32px 36px 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+  }
+
+  html body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-area: 1 / 1 / 2 / 2 !important;
+    justify-self: stretch !important;
+    align-self: start !important;
+    position: relative !important;
+    inset: auto !important;
+    float: none !important;
+    width: 260px !important;
+    min-width: 260px !important;
+    max-width: 260px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 14px 12px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  html body main.wrenchoo-left-tool-layout > div.tn-mobile-stack-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    grid-area: 1 / 2 / 2 / 3 !important;
+    justify-self: stretch !important;
+    align-self: start !important;
+    position: relative !important;
+    inset: auto !important;
+    float: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    column-gap: 0 !important;
+    row-gap: 28px !important;
+    align-items: start !important;
+  }
+
+  html body main.wrenchoo-left-tool-layout > div.tn-mobile-stack-layout > div.tn-ad-left-column {
+    display: block !important;
+    grid-area: 1 / 1 / 2 / 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    float: none !important;
+    box-sizing: border-box !important;
+  }
+
+  html body main.wrenchoo-left-tool-layout > div.tn-mobile-stack-layout > section.wr-ratings {
+    grid-area: 2 / 1 / 3 / 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  html body main.wrenchoo-left-tool-layout > div.tn-mobile-stack-layout > div.tn-ad-left-column > div.heading {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto 26px !important;
+    box-sizing: border-box !important;
+  }
+
+  html body main.wrenchoo-left-tool-layout > div.tn-mobile-stack-layout > div.tn-ad-left-column > div.tool-box,
+  html body main.wrenchoo-left-tool-layout > div.tn-mobile-stack-layout > div.tn-ad-left-column > div.tn-shared-tool-box {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  html body main.wrenchoo-left-tool-layout nav.tn-tool-category-bar {
+    display: none !important;
+  }
+}
+</style>
+
+<style id="wrenchoo-sidebar-theme-final-override">
+@media screen and (min-width: 1024px) {
+  /* The site uses html.dark-mode / body.dark-mode. Light mode is the absence of that class. */
+  html:not(.dark-mode) body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar,
+  body:not(.dark-mode) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar {
+    background: #f3f5f7 !important;
+    background-color: #f3f5f7 !important;
+    border-color: #d5dce4 !important;
+    color: #263548 !important;
+  }
+  html:not(.dark-mode) body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link,
+  body:not(.dark-mode) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link {
+    background: transparent !important;
+    color: #263548 !important;
+    -webkit-text-fill-color: #263548 !important;
+  }
+  html:not(.dark-mode) body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover,
+  body:not(.dark-mode) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover {
+    background: #e5ebf1 !important;
+    color: #176b3b !important;
+    -webkit-text-fill-color: #176b3b !important;
+  }
+  html:not(.dark-mode) body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active,
+  body:not(.dark-mode) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active {
+    background: #d9eddf !important;
+    color: #176b3b !important;
+    -webkit-text-fill-color: #176b3b !important;
+  }
+
+  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar,
+  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar {
+    background: #212324 !important;
+    background-color: #212324 !important;
+    border-color: #4a5055 !important;
+    color: #e8edf2 !important;
+  }
+  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link,
+  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+    -webkit-text-fill-color: #e2e8f0 !important;
+  }
+  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover,
+  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover {
+    background: #303638 !important;
+    color: #a7e6bb !important;
+    -webkit-text-fill-color: #a7e6bb !important;
+  }
+  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active,
+  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active {
+    background: #214331 !important;
+    color: #a6e3b9 !important;
+    -webkit-text-fill-color: #a6e3b9 !important;
+  }
+}
+</style>
+
+<style id="wr-device-privacy-message-desktop-all-pages">
+@media screen and (min-width: 768px) {
+  /* Replace the legacy in-upload security control with a standalone page message. */
+  html body .tn-shared-upload-frame > .wr-file-security {
+    display: none !important;
+  }
+  html body .wr-device-privacy-message {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto 24px !important;
+    padding: 24px 0 52px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.08) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    color: #e5e7eb !important;
+    transform: none !important;
+  }
+  html body .wr-device-privacy-message .wr-device-privacy-heading {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #e5e7eb !important;
+    font-family: inherit !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+  }
+  html body .wr-device-privacy-message .wr-device-privacy-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    color: #16c765 !important;
+  }
+  html body .wr-device-privacy-message .wr-device-privacy-icon svg {
+    display: block !important;
+    width: 30px !important;
+    height: 30px !important;
+    color: #16c765 !important;
+    stroke: currentColor !important;
+  }
+  html body .wr-device-privacy-message p {
+    display: block !important;
+    margin: 16px 0 0 !important;
+    padding: 0 !important;
+    color: #c4c4c4 !important;
+    font-family: inherit !important;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+  }
+  html:not(.dark-mode) body .wr-device-privacy-message {
+    color: #202b39 !important;
+    border-bottom-color: rgba(0,0,0,.12) !important;
+  }
+  html:not(.dark-mode) body .wr-device-privacy-message .wr-device-privacy-heading {
+    color: #202b39 !important;
+  }
+  html:not(.dark-mode) body .wr-device-privacy-message p {
+    color: #59616b !important;
+  }
+}
+@media screen and (max-width: 767px) {
+  html body .wr-device-privacy-message {
+    display: none !important;
+  }
+}
+</style>
+
+
+
+<style id="desktop-empty-preview-collapse-2026">
+/* Desktop only: collapse the unused 420px preview canvas before an image is loaded.
+   The preview is restored automatically when the tool adds .has-image. */
+@media screen and (min-width: 1024px) {
+  html body .tn-shared-upload-area.tn-image-upload-area:not(.has-image) > .tn-image-preview {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+  }
+}
+</style>
+
+<style id="desktop-rate-this-tool-heading-only">
+@media screen and (min-width: 1024px) {
+  #wrenchoo-ratings.wr-ratings {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 28px 0 28px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: center !important;
+  }
+  #wrenchoo-ratings > :not(.wr-ratings-head),
+  #wrenchoo-ratings .wr-ratings-head > :not(.wr-ratings-title) {
+    display: none !important;
+  }
+  #wrenchoo-ratings .wr-ratings-head {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+  #wrenchoo-ratings .wr-ratings-title {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: inherit !important;
+    font-family: inherit !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+  }
+}
+</style>
+
+
+<style id="wrenchoo-desktop-rating-stars-only-20261127">
+@media screen and (min-width: 1024px) {
+  html body #wrenchoo-ratings.wr-ratings {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 12px 0 28px !important;
+    padding: 0 0 18px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    border-bottom: 1px solid rgba(120, 130, 140, .18) !important;
+  }
+  html body #wrenchoo-ratings .wr-ratings-head {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+  html body #wrenchoo-ratings .wr-ratings-title {
+    display: block !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    font-size: 24px !important;
+    line-height: 1.25 !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+  }
+  html body #wrenchoo-ratings .wr-ratings-subtitle,
+  html body #wrenchoo-ratings .wr-rating-write,
+  html body #wrenchoo-ratings .wr-rating-actions,
+  html body #wrenchoo-ratings .wr-rating-form,
+  html body #wrenchoo-ratings .wr-rating-summary {
+    display: none !important;
+  }
+  html body #wrenchoo-ratings .wr-rating-main {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+  html body #wrenchoo-ratings .wr-rating-stars {
+    display: flex !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  html body #wrenchoo-ratings .wr-rating-star {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 42px !important;
+    min-width: 40px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #f2bd00 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+  }
+  html body #wrenchoo-ratings .wr-rating-star::before {
+    content: "☆";
+    display: block;
+    color: #f2bd00;
+    font-size: 42px;
+    line-height: 1;
+    font-weight: 400;
+  }
+  html body #wrenchoo-ratings .wr-rating-star:hover::before,
+  html body #wrenchoo-ratings .wr-rating-star:focus-visible::before,
+  html body #wrenchoo-ratings .wr-rating-star.is-selected::before {
+    color: #f2bd00;
+  }
+}
+</style>
+
+
+
+<style id="wrenchoo-desktop-rating-feedback-20261127">
+@media screen and (min-width: 1024px) {
+  html body #wrenchoo-ratings .wr-rating-feedback-line {
+    display: block !important;
+    margin: 12px auto 0 !important;
+    padding: 0 !important;
+    color: inherit !important;
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+    font-weight: 400 !important;
+    text-align: center !important;
+  }
+}
+</style>
+
+
+
+<style id="wrenchoo-professional-rating-stars-20261127">
+@media screen and (min-width: 1024px) {
+  html body #wrenchoo-ratings,
+  html body #wrenchoo-ratings.wr-ratings,
+  html body #wrenchoo-ratings .wr-ratings-head,
+  html body #wrenchoo-ratings .wr-rating-main,
+  html body #wrenchoo-ratings .wr-rating-stars {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  html body #wrenchoo-ratings {
+    border: 0 !important;
+    border-bottom: 1px solid rgba(128, 128, 128, .22) !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto 28px !important;
+    padding: 18px 0 20px !important;
+    text-align: center !important;
+  }
+  html body #wrenchoo-ratings .wr-rating-stars {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 16px !important;
+    width: max-content !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  html body #wrenchoo-ratings .wr-rating-star {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 42px !important;
+    min-width: 40px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline-offset: 4px !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    cursor: pointer !important;
+    transition: transform .16s ease, filter .16s ease !important;
+  }
+  html body #wrenchoo-ratings .wr-rating-star::before {
+    content: "" !important;
+    display: block !important;
+    width: 40px !important;
+    height: 40px !important;
+    background-color: #f2bd00 !important;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2.6 2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17.2l-5.72 3.01 1.09-6.37L2.74 9.33l6.4-.93L12 2.6Z' fill='none' stroke='%23000' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2.6 2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17.2l-5.72 3.01 1.09-6.37L2.74 9.33l6.4-.93L12 2.6Z' fill='none' stroke='%23000' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  }
+  html body #wrenchoo-ratings .wr-rating-star:hover,
+  html body #wrenchoo-ratings .wr-rating-star:focus-visible {
+    transform: translateY(-2px) scale(1.06) !important;
+    filter: drop-shadow(0 2px 3px rgba(242, 189, 0, .22)) !important;
+  }
+}
+</style>
+
+
+
+<style id="wrenchoo-rating-background-removal-final-20261127">
+@media screen and (min-width: 1024px) {
+  html.dark-mode body #wrenchoo-ratings.wr-ratings,
+  html:not(.dark-mode) body #wrenchoo-ratings.wr-ratings,
+  html body #wrenchoo-ratings.wr-ratings {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  html.dark-mode body #wrenchoo-ratings.wr-ratings::before,
+  html.dark-mode body #wrenchoo-ratings.wr-ratings::after,
+  html:not(.dark-mode) body #wrenchoo-ratings.wr-ratings::before,
+  html:not(.dark-mode) body #wrenchoo-ratings.wr-ratings::after {
+    content: none !important;
+    display: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html.dark-mode body #wrenchoo-ratings.wr-ratings .wr-ratings-head,
+  html.dark-mode body #wrenchoo-ratings.wr-ratings .wr-rating-main,
+  html.dark-mode body #wrenchoo-ratings.wr-ratings .wr-rating-stars,
+  html.dark-mode body #wrenchoo-ratings.wr-ratings .wr-rating-feedback-line,
+  html:not(.dark-mode) body #wrenchoo-ratings.wr-ratings .wr-ratings-head,
+  html:not(.dark-mode) body #wrenchoo-ratings.wr-ratings .wr-rating-main,
+  html:not(.dark-mode) body #wrenchoo-ratings.wr-ratings .wr-rating-stars,
+  html:not(.dark-mode) body #wrenchoo-ratings.wr-ratings .wr-rating-feedback-line {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+}
+</style>
+
+
+
+<style id="wrenchoo-hide-preupload-sections-20261127">
+@media screen and (min-width: 1024px) {
+  body.wr-file-preview-loaded-desktop .wr-file-security,
+  body.wr-file-preview-loaded-desktop #wrenchoo-ratings {
+    display: none !important;
+  }
+}
+</style>
+
+
+<script id="wrenchoo-hide-preupload-sections-script-20261127">
+(function () {
+  'use strict';
+  if (!window.matchMedia || !window.matchMedia('(min-width: 1024px)').matches) return;
+
+  var locked = false;
+  function hasSelectedFile() {
+    var inputs = document.querySelectorAll('input[type="file"]');
+    for (var i = 0; i < inputs.length; i++) {
+      if (inputs[i].files && inputs[i].files.length) return true;
+    }
+    return false;
+  }
+  function hidePreUploadSections() {
+    if (locked || !hasSelectedFile()) return;
+    locked = true;
+    document.body.classList.add('wr-file-preview-loaded-desktop');
+  }
+  document.addEventListener('change', function (event) {
+    if (event.target && event.target.matches && event.target.matches('input[type="file"]')) {
+      window.setTimeout(hidePreUploadSections, 0);
+    }
+  }, true);
+  document.addEventListener('drop', function () {
+    window.setTimeout(hidePreUploadSections, 80);
+    window.setTimeout(hidePreUploadSections, 300);
+  }, true);
+
+  var observer = new MutationObserver(function () {
+    if (!locked) hidePreUploadSections();
+  });
+  function startObserver() {
+    if (document.body) {
+      observer.observe(document.body, { childList: true, subtree: true });
+      hidePreUploadSections();
+    } else {
+      document.addEventListener('DOMContentLoaded', startObserver, { once: true });
+    }
+  }
+  startObserver();
+})();
+</script>
+
+
+
+<style id="wrenchoo-preupload-state-fix-css-20261127">
+@media screen and (min-width: 1024px) {
+  body.wr-desktop-file-active .wrenchoo-desktop-heading-old,
+  body.wr-desktop-file-active .wrenchoo-desktop-description-old,
+  body.wr-desktop-file-active .heading,
+  body.wr-desktop-file-active .tool-intro,
+  body.wr-desktop-file-active .extract-pages-remove-style-intro,
+  body.wr-desktop-file-active .remove-pages-merge-style-intro,
+  body.wr-desktop-file-active .wr-redact-header,
+  body.wr-desktop-file-active .tn-shared-upload-button,
+  body.wr-desktop-file-active .floating-upload-button,
+  body.wr-desktop-file-active .wr-file-security,
+  body.wr-desktop-file-active #wrenchoo-ratings {
+    display: none !important;
+  }
+}
+</style>
+
+
+<script id="wrenchoo-preupload-state-fix-js-20261127">
+(function () {
+  'use strict';
+  if (!window.matchMedia || !window.matchMedia('(min-width: 1024px)').matches) return;
+
+  var restoreTimer = null;
+  var active = false;
+
+  function setActive(value) {
+    if (!document.body) return;
+    active = !!value;
+    document.body.classList.toggle('wr-desktop-file-active', active);
+    document.body.classList.remove('wr-file-preview-loaded-desktop');
+  }
+
+  function fileIsSelected() {
+    var inputs = document.querySelectorAll('input[type="file"]');
+    for (var i = 0; i < inputs.length; i++) {
+      if (inputs[i].files && inputs[i].files.length > 0) return true;
+    }
+    return false;
+  }
+
+  function activateAfterFileSelection() {
+    if (fileIsSelected()) {
+      if (restoreTimer) window.clearTimeout(restoreTimer);
+      setActive(true);
+    }
+  }
+
+  function restore() {
+    if (restoreTimer) window.clearTimeout(restoreTimer);
+    restoreTimer = null;
+    setActive(false);
+  }
+
+  document.addEventListener('change', function (event) {
+    if (event.target && event.target.matches && event.target.matches('input[type="file"]')) {
+      window.setTimeout(activateAfterFileSelection, 50);
+      window.setTimeout(activateAfterFileSelection, 300);
+      window.setTimeout(activateAfterFileSelection, 800);
+    }
+  }, true);
+
+  document.addEventListener('click', function (event) {
+    var el = event.target && event.target.closest
+      ? event.target.closest('button, a, input[type="button"], input[type="submit"]')
+      : null;
+    if (!el) return;
+
+    var id = (el.id || '').toLowerCase();
+    var cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
+    var text = ((el.getAttribute('aria-label') || '') + ' ' + (el.textContent || '')).toLowerCase();
+    var token = id + ' ' + cls + ' ' + text;
+
+    if (/(cancel|reset|clear|remove-file|start-over|choose-another)/.test(token)) {
+      window.setTimeout(restore, 0);
+      window.setTimeout(restore, 150);
+      return;
+    }
+
+    if (/(download|save|export)/.test(token) || el.hasAttribute('download')) {
+      if (restoreTimer) window.clearTimeout(restoreTimer);
+      restoreTimer = window.setTimeout(restore, 900);
+    }
+  }, true);
+
+  document.addEventListener('reset', function () {
+    window.setTimeout(restore, 0);
+  }, true);
+
+  /* Handle tools that build their preview asynchronously after file selection. */
+  var observer;
+  function observePreviewChanges() {
+    if (!document.body || observer) return;
+    observer = new MutationObserver(function () {
+      if (fileIsSelected() && !active) activateAfterFileSelection();
+    });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'class', 'style'] });
+  }
+
+  function init() {
+    observePreviewChanges();
+    if (fileIsSelected()) setActive(true);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+
+
+
+<style id="wrenchoo-upload-state-final-css-20261127">
+@media screen and (min-width: 1024px) {
+  body.wr-desktop-file-active .wr-device-privacy-message,
+  body.wr-desktop-file-active .wr-file-security,
+  body.wr-desktop-file-active #wrenchoo-ratings,
+  body.wr-desktop-file-active .tn-shared-upload-button,
+  body.wr-desktop-file-active .floating-upload-button,
+  body.wr-desktop-file-active .upload-button,
+  body.wr-desktop-file-active label[for="tnImageFileInput"],
+  body.wr-desktop-file-active label[for="fileInput"],
+  body.wr-desktop-file-active label[for="addPageNumbersFileInput"],
+  body.wr-desktop-file-active label[for="addWatermarkFileInput"],
+  body.wr-desktop-file-active label[for="fillPdfFileInput"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+</style>
+
+
+<script id="wrenchoo-upload-state-final-js-20261127">
+(function () {
+  'use strict';
+  if (!window.matchMedia || !window.matchMedia('(min-width: 1024px)').matches) return;
+
+  var active = false;
+  var restoreTimer = null;
+  var hiddenNodes = [];
+
+  function hideNode(node) {
+    if (!node || hiddenNodes.some(function (entry) { return entry.node === node; })) return;
+    hiddenNodes.push({
+      node: node,
+      display: node.style.getPropertyValue('display'),
+      priority: node.style.getPropertyPriority('display'),
+      visibility: node.style.getPropertyValue('visibility'),
+      visibilityPriority: node.style.getPropertyPriority('visibility')
+    });
+    node.style.setProperty('display', 'none', 'important');
+    node.style.setProperty('visibility', 'hidden', 'important');
+  }
+
+  function hidePreUploadUI() {
+    if (!document.body) return;
+    active = true;
+    document.body.classList.add('wr-desktop-file-active');
+    document.body.classList.remove('wr-file-preview-loaded-desktop');
+
+    document.querySelectorAll(
+      '.wr-device-privacy-message, .wr-file-security, #wrenchoo-ratings,' +
+      '.tn-shared-upload-button, .floating-upload-button, .upload-button,' +
+      'label[for="tnImageFileInput"], label[for="fileInput"],' +
+      'label[for="addPageNumbersFileInput"], label[for="addWatermarkFileInput"],' +
+      'label[for="fillPdfFileInput"]'
+    ).forEach(hideNode);
+  }
+
+  function restorePreUploadUI() {
+    if (restoreTimer) window.clearTimeout(restoreTimer);
+    restoreTimer = null;
+    active = false;
+    if (document.body) {
+      document.body.classList.remove('wr-desktop-file-active');
+      document.body.classList.remove('wr-file-preview-loaded-desktop');
+    }
+    hiddenNodes.forEach(function (entry) {
+      if (!entry.node || !entry.node.isConnected) return;
+      if (entry.display) entry.node.style.setProperty('display', entry.display, entry.priority);
+      else entry.node.style.removeProperty('display');
+      if (entry.visibility) entry.node.style.setProperty('visibility', entry.visibility, entry.visibilityPriority);
+      else entry.node.style.removeProperty('visibility');
+    });
+    hiddenNodes = [];
+  }
+
+  function selectedFile(input) {
+    return !!(input && input.files && input.files.length);
+  }
+
+  function onFileChange(event) {
+    if (event.target && event.target.matches && event.target.matches('input[type="file"]') && selectedFile(event.target)) {
+      if (restoreTimer) window.clearTimeout(restoreTimer);
+      window.setTimeout(hidePreUploadUI, 0);
+      window.setTimeout(hidePreUploadUI, 100);
+      window.setTimeout(hidePreUploadUI, 350);
+    }
+  }
+
+  function checkInputs() {
+    var inputs = document.querySelectorAll('input[type="file"]');
+    for (var i = 0; i < inputs.length; i++) {
+      if (selectedFile(inputs[i])) {
+        hidePreUploadUI();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  document.addEventListener('change', onFileChange, true);
+  document.addEventListener('input', onFileChange, true);
+
+  document.addEventListener('drop', function () {
+    window.setTimeout(checkInputs, 50);
+    window.setTimeout(checkInputs, 250);
+    window.setTimeout(checkInputs, 600);
+  }, true);
+
+  document.addEventListener('click', function (event) {
+    var button = event.target && event.target.closest
+      ? event.target.closest('button, a, input[type="button"], input[type="submit"]')
+      : null;
+    if (!button) return;
+    var token = ((button.id || '') + ' ' +
+      (typeof button.className === 'string' ? button.className : '') + ' ' +
+      (button.getAttribute('aria-label') || '') + ' ' +
+      (button.textContent || '')).toLowerCase();
+
+    if (/(cancel|reset|clear|remove file|start over)/.test(token)) {
+      window.setTimeout(restorePreUploadUI, 0);
+      window.setTimeout(restorePreUploadUI, 120);
+    } else if (/(download|save|export)/.test(token) || button.hasAttribute('download')) {
+      if (restoreTimer) window.clearTimeout(restoreTimer);
+      restoreTimer = window.setTimeout(restorePreUploadUI, 800);
+    }
+  }, true);
+
+  document.addEventListener('reset', function () {
+    window.setTimeout(restorePreUploadUI, 0);
+  }, true);
+
+  function init() {
+    checkInputs();
+    /* Observe dynamic preview insertion; once a file is selected, enforce the hidden state. */
+    var observer = new MutationObserver(function () {
+      if (!active) checkInputs();
+      else hidePreUploadUI();
+    });
+    if (document.body) observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+<script id="wrenchoo-merge-sidebar-dark-theme-runtime-fix-20261128">
+(function () {
+  function applySidebarTheme() {
+    /* Desktop only. The saved site preference is authoritative.
+       The mobile theme initializer can leave a stale dark-mode class on body. */
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1024px)').matches) return;
+
+    var root = document.documentElement;
+    var nav = document.querySelector('main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar');
+    if (!nav) return;
+
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('toolnest-theme'); } catch (e) {}
+
+    var dark;
+    var light;
+    if (savedTheme === 'dark') {
+      dark = true;
+      light = false;
+    } else if (savedTheme === 'light') {
+      dark = false;
+      light = true;
+    } else {
+      /* Fallback only when no valid saved preference exists. */
+      dark = root.classList.contains('dark-mode') ||
+        root.classList.contains('dark') ||
+        root.getAttribute('data-theme') === 'dark';
+      light = !dark && root.classList.contains('light-mode');
+    }
+
+    var links = nav.querySelectorAll('a.wrenchoo-sidebar-link');
+
+    if (dark) {
+      nav.style.setProperty('background', '#212324', 'important');
+      nav.style.setProperty('background-color', '#212324', 'important');
+      nav.style.setProperty('border-color', '#4a5055', 'important');
+      nav.style.setProperty('color', '#e8edf2', 'important');
+      links.forEach(function (link) {
+        var active = link.classList.contains('active');
+        link.style.setProperty('color', active ? '#a6e3b9' : '#e2e8f0', 'important');
+        link.style.setProperty('-webkit-text-fill-color', active ? '#a6e3b9' : '#e2e8f0', 'important');
+        link.style.setProperty('background', active ? '#214331' : 'transparent', 'important');
+        link.style.setProperty('background-color', active ? '#214331' : 'transparent', 'important');
+      });
+    } else if (light) {
+      nav.style.setProperty('background', '#eef2f7', 'important');
+      nav.style.setProperty('background-color', '#eef2f7', 'important');
+      nav.style.setProperty('border-color', '#d5dce4', 'important');
+      nav.style.setProperty('color', '#263548', 'important');
+      links.forEach(function (link) {
+        var active = link.classList.contains('active');
+        link.style.setProperty('color', active ? '#176b3b' : '#263548', 'important');
+        link.style.setProperty('-webkit-text-fill-color', active ? '#176b3b' : '#263548', 'important');
+        link.style.setProperty('background', active ? '#d9eddf' : 'transparent', 'important');
+        link.style.setProperty('background-color', active ? '#d9eddf' : 'transparent', 'important');
+      });
+    } else {
+      ['background', 'background-color', 'border-color', 'color'].forEach(function (prop) {
+        nav.style.removeProperty(prop);
+      });
+      links.forEach(function (link) {
+        ['color', '-webkit-text-fill-color', 'background', 'background-color'].forEach(function (prop) {
+          link.style.removeProperty(prop);
+        });
+      });
+    }
+  }
+
+  function init() {
+    applySidebarTheme();
+    var observer = new MutationObserver(applySidebarTheme);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+    window.addEventListener('storage', applySidebarTheme);
+
+    /* The same-tab theme toggle updates localStorage without firing storage. */
+    var originalSetItem = Storage.prototype.setItem;
+    if (!Storage.prototype.__wrenchooSidebarThemeHooked) {
+      Storage.prototype.setItem = function (key, value) {
+        originalSetItem.call(this, key, value);
+        if (key === 'toolnest-theme') applySidebarTheme();
+      };
+      Storage.prototype.__wrenchooSidebarThemeHooked = true;
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+
+
+<style id="wrenchoo-image-controls-page-background-desktop-only-20261129">
+@media screen and (min-width: 1024px) {
+  body.wr-desktop-file-active .tn-image-controls,
+  body.wr-desktop-file-active .tn-image-actions,
+  body.wr-desktop-file-active .tn-resizer-fields,
+  body.wr-desktop-file-active .tn-control-row,
+  body.wr-desktop-file-active .tn-crop-actions,
+  body.wr-desktop-file-active .tool-controls,
+  body.wr-desktop-file-active .tool-options,
+  body.wr-desktop-file-active .editor-controls,
+  body.wr-desktop-file-active .new-image-tool-controls,
+  body.wr-desktop-file-active .image-converter-controls,
+  body.wr-desktop-file-active .image-resizer-controls,
+  body.wr-desktop-file-active .wr-controls,
+  body.wr-desktop-file-active .wr-tool-actions,
+  body.wr-desktop-file-active .wr-gray-actions,
+  body.wr-desktop-file-active #grayActions,
+  body.wr-desktop-file-active #editor .wm-settings,
+  body.wr-desktop-file-active #editor .wm-settings-compact,
+  body.wr-desktop-file-active #editor .wm-compact-grid,
+  body.wr-desktop-file-active #editor .wm-compact-control,
+  body.wr-desktop-file-active #editor .wm-compact-input,
+  body.wr-desktop-file-active #editor .wm-image-choice,
+  body.wr-desktop-file-active #editor .wm-size-control,
+  body.wr-desktop-file-active #editor .wm-position-compact {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+  }
+
+  body.wr-desktop-file-active .tn-image-controls > :not(button),
+  body.wr-desktop-file-active .tn-resizer-fields > *,
+  body.wr-desktop-file-active .wr-controls > label,
+  body.wr-desktop-file-active .wr-controls .wr-control,
+  body.wr-desktop-file-active #editor .wm-compact-grid > *,
+  body.wr-desktop-file-active #editor .wm-size-control,
+  body.wr-desktop-file-active #editor .wm-position-compact {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Do not flatten the controls' actual input fields or any action buttons. */
+}
+</style>
+
 </body>
 </html>
 <style id="image-upscaler-mobile-light-cancel-match-dark">
@@ -8307,7 +9497,6 @@ html.dark-mode nav.category-nav .category-link.active::after {
   }
 }
 </style>
-
 <style id="image-upscaler-desktop-exact-22px-margins">
 @media screen and (min-width: 1024px) {
   html body main:has(> .tn-mobile-stack-layout) {
@@ -8319,6 +9508,399 @@ html.dark-mode nav.category-nav .category-link.active::after {
     padding-left: 0 !important;
     padding-right: 0 !important;
     box-sizing: border-box !important;
+  }
+}
+</style>
+<style id="wrenchoo-desktop-upload-container-collapse-20261121">
+/* Desktop only: remove the visual upload panel/drop zone while retaining the upload button and all upload logic.
+   Shared HTML is intentionally left intact so mobile is completely untouched. */
+@media screen and (min-width: 701px) {
+  html body .tn-shared-upload-frame .tn-shared-upload-area,
+  html body .tn-shared-upload-frame .upload-area {
+    min-height: 0 !important; height: auto !important; padding: 0 !important;
+    margin: 0 !important; border: 0 !important; border-radius: 0 !important;
+    background: transparent !important; background-image: none !important;
+    box-shadow: none !important; outline: 0 !important;
+  }
+  html body .tn-shared-upload-frame .tn-shared-upload-placeholder,
+  html body .tn-shared-upload-frame .upload-placeholder {
+    min-height: 0 !important; height: auto !important; width: auto !important;
+    padding: 0 !important; margin: 0 !important; border: 0 !important;
+    border-radius: 0 !important; background: transparent !important;
+    background-image: none !important; box-shadow: none !important; outline: 0 !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+  }
+  html body .tn-shared-upload-frame .tn-shared-upload-placeholder > :not(.tn-shared-upload-button),
+  html body .tn-shared-upload-frame .upload-placeholder > :not(.tn-shared-upload-button),
+  html body .tn-shared-upload-frame .tn-image-upload-placeholder > :not(.tn-shared-upload-button) {
+    display: none !important;
+  }
+  html body .tn-shared-upload-frame .tn-shared-upload-button,
+  html body .tn-shared-upload-frame button.tn-shared-upload-button,
+  html body .tn-shared-upload-frame label.tn-shared-upload-button {
+    display: inline-flex !important; visibility: visible !important; opacity: 1 !important;
+  }
+}
+</style>
+<style id="desktop-remove-file-security-report-issue">
+@media screen and (min-width: 768px) {
+  html body .wr-file-security,
+  html body .wr-report-issue,
+  html body .wr-security-dialog,
+  html body .wr-security-dialog-backdrop,
+  html body .wr-security-dialog-overlay {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+</style>
+<style id="desktop-rating-faq-removal">
+@media (min-width: 768px) {
+  html body .wr-ratings, html body #wrenchoo-ratings, html body .wr-rating-main, html body .wr-rating-actions, html body .wr-rating-form, html body .wr-rating-placement-ready, html body .wr-reviews,
+  html body .wr-faq, html body .wr-faq-menu, html body .wr-faq-list, html body .wr-faq-item, html body .wr-faq-title, html body .wr-faq-menu-trigger {
+    display: none !important;
+  }
+}
+</style>
+<style id="wrenchoo-desktop-intro-upload-centering-fixed">
+@media (min-width: 768px) {
+  html body div[class$="-intro"],
+  html body .heading,
+  html body .tool-intro,
+  html body .tool-info,
+  html body .home-tool-info,
+  html body .tool-description {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  html body .wrenchoo-desktop-heading-old,
+  html body .wrenchoo-desktop-description-old,
+  html body div[class$="-intro"] h1,
+  html body div[class$="-intro"] p,
+  html body .heading h1,
+  html body .heading p,
+  html body .tool-intro h1,
+  html body .tool-intro p {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  html body .tn-shared-upload-button,
+  html body .floating-upload-button,
+  html body .upload-btn,
+  html body .upload-button,
+  html body #uploadButton,
+  html body .file-upload-button,
+  html body button[id$="UploadButton"] {
+    display: block !important;
+    float: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  html body div[id$="Placeholder"],
+  html body .upload-placeholder {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+</style>
+<style id="wrenchoo-desktop-intro-centering-corrected">
+@media screen and (min-width: 768px) {
+  html body .extract-pages-remove-style-intro {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+  html body .extract-pages-remove-style-intro .wrenchoo-desktop-heading-old,
+  html body .extract-pages-remove-style-intro h1.wr-fill-heading-style,
+  html body .extract-pages-remove-style-intro .wrenchoo-desktop-description-old,
+  html body .extract-pages-remove-style-intro p {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+  html body .tn-shared-upload-button,
+  html body .floating-upload-button,
+  html body .upload-btn,
+  html body .upload-button,
+  html body #uploadButton,
+  html body .file-upload-button {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+</style>
+<style id="desktop-upload-button-spacing-20261121">
+@media (min-width: 768px) {
+  html body .tn-shared-upload-button,
+  html body .floating-upload-button,
+  html body .upload-btn,
+  html body .upload-button,
+  html body #uploadButton,
+  html body .file-upload-button,
+  html body button[id$="UploadButton"] {
+    margin-top: 24px !important;
+  }
+}
+</style>
+<style id="desktop-upload-button-larger">
+@media (min-width: 768px) {
+  html body .tn-shared-upload-button,
+  html body .floating-upload-button,
+  html body .upload-btn,
+  html body .upload-button,
+  html body #uploadButton,
+  html body .file-upload-button {
+    width: min(650px, calc(100vw - 76px)) !important;
+    max-width: 100% !important;
+    min-height: 66px !important;
+    padding: 18px 28px !important;
+    font-size: 1.15em !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>
+<style id="desktop-heading-font-size-increase">
+@media screen and (min-width: 768px) {
+  html body .wrenchoo-desktop-heading-old,
+  html body h1.wrenchoo-desktop-heading-old {
+    font-size: 48px !important;
+    line-height: 1.15 !important;
+  }
+}
+</style>
+<style id="desktop-heading-size-54px">
+@media (min-width: 768px) {
+  html body .wrenchoo-desktop-heading-old {
+    font-size: 54px !important;
+  }
+}
+</style>
+<style id="desktop-heading-54px-selector-correction">
+@media screen and (min-width: 768px) {
+  html body h1.wrenchoo-desktop-heading-old.wr-fill-heading-style {
+    font-size: 54px !important;
+    line-height: 1.15 !important;
+  }
+}
+</style>
+<style id="desktop-remove-top-tool-links">
+@media screen and (min-width: 768px) {
+  html body .tn-tool-category-bar,
+  html body .tn-tool-category-list,
+  html body nav.wrenchoo-mobile-tool-category-links,
+  html body .tool-category-links,
+  html body .tool-category-nav,
+  html body .tool-category-navigation {
+    display: none !important;
+  }
+}
+</style>
+
+
+<style id="wr-device-privacy-font-size-desktop-override">
+@media screen and (min-width: 1024px) {
+  html body .wr-device-privacy-message .wr-device-privacy-heading {
+    font-size: 18px !important;
+  }
+  html body .wr-device-privacy-message p {
+    font-size: 14px !important;
+  }
+}
+</style>
+
+<style id="image-preview-remove-extra-top-padding-desktop-only-20261129">
+@media screen and (min-width: 701px) {
+  /* These three tools add 22px padding to the loaded upload area.
+     Remove only the top inset around the preview; retain horizontal/bottom spacing. */
+  html body .tn-shared-upload-area.tn-image-upload-area.has-image,
+  html body .tn-shared-upload-frame .tn-shared-upload-area.tn-image-upload-area.has-image {
+    padding-top: 0 !important;
+  }
+
+  /* Watermark uses a dedicated preview wrapper as well. */
+  html body .tn-shared-upload-frame:has(#uploadPanel.has-image) #imagePreview,
+  html body #imagePreview {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  html body .tn-image-upload-area.has-image .tn-image-preview {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+}
+</style>
+
+<style id="image-preview-remove-internal-top-space-desktop-only-v2">
+@media screen and (min-width: 701px) {
+  /* Remove the top inset on the loaded upload surface. */
+  html body .tn-shared-upload-area.tn-image-upload-area.has-image {
+    padding-top: 0 !important;
+  }
+
+  /* The remaining blank space was inside the fixed 420px preview frame:
+     its flex children were vertically centered. Keep horizontal centering,
+     but align the image/canvas to the top of the frame. */
+  html body .tn-image-upload-area.has-image .tn-image-preview {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  html body .tn-image-upload-area.has-image .tn-image-preview .tn-canvas-wrap {
+    align-items: flex-start !important;
+    justify-content: center !important;
+  }
+}
+</style>
+
+<style id="watermark-upscaler-preview-content-top-align-desktop-v3">
+@media screen and (min-width: 701px) {
+  /* Image Upscaler: its 420px preview frame is a fixed flex box.
+     Anchor the rendered image to the top rather than centering it vertically. */
+  html body .tn-image-upload-area.has-image > .tn-image-preview {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+  html body .tn-image-upload-area.has-image > .tn-image-preview > img,
+  html body .tn-image-upload-area.has-image > .tn-image-preview > .tn-canvas-wrap,
+  html body .tn-image-upload-area.has-image > .tn-image-preview > canvas {
+    display: block !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    margin-top: 0 !important;
+  }
+
+  /* Image Watermark: the preview is #imagePreview and its canvas is inserted
+     dynamically. Remove the fixed-frame vertical centering and any canvas inset. */
+  html body #uploadPanel.has-image #imagePreview {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+  html body #uploadPanel.has-image #imagePreview > canvas,
+  html body #uploadPanel.has-image #imagePreview > .tn-edit-canvas {
+    display: block !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+}
+</style>
+
+
+
+
+
+
+
+<style id="desktop-image-upscaler-controls-physical-upshift">
+@media screen and (min-width:701px) {
+  /* The script inserts this controls node as a sibling immediately after
+     .tn-shared-tool-box. Shift the whole visible node, not its inner fields. */
+  html body .tn-image-controls.show {
+    position: relative !important;
+    top: -24px !important;
+    margin-bottom: -24px !important;
+  }
+}
+</style>
+
+<style id="desktop-preview-height-fit">
+/* Desktop only: retain the 420px preview width while allowing its height to fit the image. */
+@media screen and (min-width:701px) {
+  html body .tn-image-upload-area.has-image .tn-image-preview,
+  html body #uploadPanel.tn-image-upload-area.has-image > #imagePreview.tn-image-preview {
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    flex:0 0 auto !important;
+    align-items:center !important;
+    justify-content:center !important;
+  }
+  html body .tn-image-upload-area.has-image .tn-image-preview > img,
+  html body .tn-image-upload-area.has-image .tn-image-preview img,
+  html body .tn-image-upload-area.has-image .tn-image-preview canvas,
+  html body .tn-image-upload-area.has-image .tn-image-preview .tn-edit-canvas {
+    height:auto !important;
+    max-height:420px !important;
+    object-fit:contain !important;
+  }
+  html body .tn-image-upload-area.has-image .tn-image-preview .tn-canvas-wrap {
+    height:auto !important;
+    min-height:0 !important;
+    max-height:420px !important;
+    flex:0 0 auto !important;
+  }
+}
+</style>
+
+
+<style id="wrenchoo-sidebar-explicit-light-mode-desktop-fix">
+@media screen and (min-width: 1024px) {
+  html:not(.dark):not(.dark-mode):not([data-theme="dark"]) body:not(.dark):not(.dark-mode):not([data-theme="dark"]) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar,
+  body:not(.dark):not(.dark-mode):not([data-theme="dark"]) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar {
+    background: #f3f5f7 !important;
+    background-color: #f3f5f7 !important;
+    border-color: #d5dce4 !important;
+    color: #263548 !important;
+  }
+  html:not(.dark):not(.dark-mode):not([data-theme="dark"]) body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link,
+  body:not(.dark):not(.dark-mode):not([data-theme="dark"]) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link {
+    background: transparent !important;
+    color: #263548 !important;
+    -webkit-text-fill-color: #263548 !important;
+  }
+}
+</style>
+
+
+<style id="wrenchoo-sidebar-light-mode-state-desktop-v2">
+@media screen and (min-width: 1024px) {
+  html.light-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar,
+  html.light-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar * {
+    background-color: #eef2f7 !important;
+    color: #263548 !important;
+    -webkit-text-fill-color: #263548 !important;
+  }
+  html.light-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar {
+    background: #eef2f7 !important;
+    border-color: #d5dce4 !important;
+  }
+  html.light-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link:hover {
+    background: #e5ebf1 !important;
+    background-color: #e5ebf1 !important;
+    color: #176b3b !important;
+    -webkit-text-fill-color: #176b3b !important;
+  }
+  html.light-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar a.wrenchoo-sidebar-link.active {
+    background: #d9eddf !important;
+    background-color: #d9eddf !important;
+    color: #176b3b !important;
+    -webkit-text-fill-color: #176b3b !important;
   }
 }
 </style>
