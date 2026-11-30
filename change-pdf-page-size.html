@@ -9461,45 +9461,13 @@ body.dark-mode .wr-report-issue {
 
 <style id="wrenchoo-change-page-size-sidebar-border-repair-20261128">
 @media screen and (min-width: 1024px) {
+  /* Use the sidebar's own existing border only; do not draw a second edge. */
   html body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar[aria-label="PDF tools"] {
-    position: relative !important;
-    z-index: 30 !important;
-    overflow: visible !important;
     border: 1px solid #8793a1 !important;
-    border-right: 1px solid #8793a1 !important;
     border-radius: 16px !important;
-    outline: 1px solid transparent !important;
-    box-shadow: inset 0 0 0 1px rgba(135,147,161,.18) !important;
+    box-shadow: none !important;
+    outline: none !important;
     box-sizing: border-box !important;
-    clip-path: none !important;
-    -webkit-clip-path: none !important;
-  }
-
-  /* Draw the right edge independently so it remains visible if another
-     sidebar rule suppresses or paints over the border itself. */
-  html body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar[aria-label="PDF tools"]::after {
-    content: "" !important;
-    position: absolute !important;
-    top: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 1px !important;
-    display: block !important;
-    background: #8793a1 !important;
-    border-radius: 0 16px 16px 0 !important;
-    pointer-events: none !important;
-    z-index: 31 !important;
-  }
-
-  html.dark-mode body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar[aria-label="PDF tools"]::after,
-  body.dark-mode main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar[aria-label="PDF tools"]::after,
-  html[data-theme="dark"] body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar[aria-label="PDF tools"]::after {
-    background: #59636d !important;
-  }
-
-  html:not(.dark-mode) body main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar[aria-label="PDF tools"]::after,
-  body:not(.dark-mode) main.wrenchoo-left-tool-layout > nav.wrenchoo-desktop-left-tool-sidebar[aria-label="PDF tools"]::after {
-    background: #8793a1 !important;
   }
 }
 </style>
