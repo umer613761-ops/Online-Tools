@@ -2,33 +2,52 @@
 
 <html lang="en">
 <head>
-<script id="wrenchoo-desktop-universal-theme-init-20261130">
+<script id="wrenchoo-desktop-theme-authority-20261130">
 (function () {
-  /* Keep the index page aligned with tool pages on desktop. */
   if (!window.matchMedia || !window.matchMedia('(min-width: 1024px)').matches) return;
+
   var root = document.documentElement;
-  var applyTheme = function () {
-    var saved = null;
-    try { saved = localStorage.getItem('toolnest-theme'); } catch (e) {}
-    if (saved !== 'dark' && saved !== 'light') saved = 'dark';
-    root.classList.toggle('dark-mode', saved === 'dark');
-    root.classList.toggle('light-mode', saved === 'light');
-    if (document.body) {
-      document.body.classList.toggle('dark-mode', saved === 'dark');
-      document.body.classList.toggle('light-mode', saved === 'light');
+  function readPreference() {
+    try {
+      var value = localStorage.getItem('toolnest-theme');
+      return value === 'light' ? 'light' : 'dark';
+    } catch (e) {
+      return 'dark';
     }
-  };
-  applyTheme();
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyTheme, { once: true });
   }
-  try {
-    window.addEventListener('storage', function (event) {
-      if (event.key === 'toolnest-theme') applyTheme();
+  function applyPreference() {
+    var theme = readPreference();
+    var dark = theme === 'dark';
+    root.classList.toggle('dark-mode', dark);
+    root.classList.toggle('light-mode', !dark);
+    if (document.body) {
+      document.body.classList.toggle('dark-mode', dark);
+      document.body.classList.toggle('light-mode', !dark);
+    }
+  }
+
+  applyPreference();
+  document.addEventListener('DOMContentLoaded', applyPreference);
+  window.addEventListener('pageshow', applyPreference);
+  window.addEventListener('storage', function (event) {
+    if (event.key === 'toolnest-theme' || event.key === null) applyPreference();
+  });
+
+  /* Correct any late desktop script that tries to apply a page-local theme. */
+  if (window.MutationObserver) {
+    var observer = new MutationObserver(function () {
+      var theme = readPreference();
+      var dark = theme === 'dark';
+      if (root.classList.contains('dark-mode') !== dark ||
+          root.classList.contains('light-mode') === dark) {
+        applyPreference();
+      }
     });
-  } catch (e) {}
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+  }
 })();
 </script>
+
 <!-- Google tag (gtag.js) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-T0LP7V4T69"></script>
 <script>
@@ -4321,6 +4340,7 @@ html.dark-mode .site-footer, html.dark-mode .toolnest-hybrid-footer { margin-top
 </div>
 <script id="wrenchoo-mobile-theme-toggle-script">
 document.addEventListener('DOMContentLoaded', function () {
+  if (window.matchMedia && window.matchMedia('(min-width: 1024px)').matches) return;
   var btn = document.getElementById('wrenchoo-mobile-theme-toggle');
   if (!btn || btn.dataset.bound === '1') return;
   btn.dataset.bound = '1';
