@@ -3,6 +3,33 @@
 
 <html lang="en">
 <head>
+<script id="wrenchoo-desktop-theme-persistence-fix-20261130">
+(function () {
+  /* Desktop uses one authoritative preference: toolnest-theme. Apply it before paint. */
+  if (window.matchMedia && window.matchMedia('(min-width: 1024px)').matches) {
+    var root = document.documentElement;
+    var applyRootTheme = function () {
+      var saved = null;
+      try { saved = localStorage.getItem('toolnest-theme'); } catch (e) {}
+      if (saved !== 'dark' && saved !== 'light') saved = 'dark';
+      root.classList.toggle('dark-mode', saved === 'dark');
+      root.classList.toggle('light-mode', saved === 'light');
+    };
+    applyRootTheme();
+    var syncBody = function () {
+      if (!document.body) return;
+      document.body.classList.toggle('dark-mode', root.classList.contains('dark-mode'));
+      document.body.classList.toggle('light-mode', root.classList.contains('light-mode'));
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncBody, { once: true });
+    } else { syncBody(); }
+    try {
+      new MutationObserver(syncBody).observe(root, { attributes: true, attributeFilter: ['class'] });
+    } catch (e) {}
+  }
+})();
+</script>
 <script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6434300093870413"></script>
 <!-- Google tag (gtag.js) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-T0LP7V4T69"></script>
@@ -6138,20 +6165,28 @@ html.dark-mode .tn-tool-category-link.active::before {
 </div>
 <script id="wrenchoo-mobile-theme-toggle-script">
 document.addEventListener('DOMContentLoaded', function () {
+  /* Mobile theme control only. It must never overwrite desktop theme state. */
+  if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) return;
   var btn = document.getElementById('wrenchoo-mobile-theme-toggle');
-  if (!btn || btn.dataset.bound === '1') return;
-  btn.dataset.bound = '1';
-  btn.addEventListener('click', function () {
-    var root = document.documentElement;
-    var dark = !root.classList.contains('dark-mode');
-    root.classList.toggle('dark-mode', dark);
-    document.body.classList.toggle('dark-mode', dark);
-    try { localStorage.setItem('wrenchoo-theme', dark ? 'dark' : 'light'); } catch (e) {}
-  });
+  if (btn && btn.dataset.bound !== '1') {
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', function () {
+      var root = document.documentElement;
+      var dark = !root.classList.contains('dark-mode');
+      root.classList.toggle('dark-mode', dark);
+      root.classList.toggle('light-mode', !dark);
+      document.body.classList.toggle('dark-mode', dark);
+      document.body.classList.toggle('light-mode', !dark);
+      try { localStorage.setItem('wrenchoo-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  }
   try {
-    if (localStorage.getItem('wrenchoo-theme') === 'dark') {
-      document.documentElement.classList.add('dark-mode');
-      document.body.classList.add('dark-mode');
+    var saved = localStorage.getItem('wrenchoo-theme');
+    if (saved === 'dark' || saved === 'light') {
+      document.documentElement.classList.toggle('dark-mode', saved === 'dark');
+      document.documentElement.classList.toggle('light-mode', saved === 'light');
+      document.body.classList.toggle('dark-mode', saved === 'dark');
+      document.body.classList.toggle('light-mode', saved === 'light');
     }
   } catch (e) {}
 });
@@ -9930,6 +9965,18 @@ html.dark-mode .wr-report-issue a:hover span, body.dark-mode .wr-report-issue a:
   }
 }
 </style>
+<style id="wrenchoo-rating-stars-light-mode-contrast-20261130">
+/* Desktop light mode: substantially darker, heavier gold outline for clear contrast. */
+@media screen and (min-width: 1024px) {
+  html:not(.dark-mode) body #wrenchoo-ratings .wr-rating-star::before {
+    background-color: #874900 !important;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2.6 2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17.2l-5.72 3.01 1.09-6.37L2.74 9.33l6.4-.93L12 2.6Z' fill='none' stroke='%23000' stroke-width='3.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2.6 2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17.2l-5.72 3.01 1.09-6.37L2.74 9.33l6.4-.93L12 2.6Z' fill='none' stroke='%23000' stroke-width='3.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    filter: drop-shadow(0 1px 1px rgba(70, 39, 0, .42)) !important;
+  }
+}
+</style>
+
 
 
 
