@@ -5215,6 +5215,8 @@ html.dark-mode .home-category-card.home-category-image {
 </style>
 <script id="wrenchoo-mobile-theme-toggle-script">
 document.addEventListener('DOMContentLoaded', function () {
+  /* The legacy wrenchoo theme is mobile-only; desktop uses toolnest-theme. */
+  if (window.matchMedia && window.matchMedia('(min-width: 1024px)').matches) return;
   var btn = document.getElementById('wrenchoo-mobile-theme-toggle');
   if (!btn || btn.dataset.bound === '1') return;
   btn.dataset.bound = '1';
