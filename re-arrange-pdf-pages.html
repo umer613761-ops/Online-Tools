@@ -6088,7 +6088,15 @@ html.dark-mode .wr-faq-answer {
         canvasWrap.appendChild(canvas);
         card.appendChild(header);
         card.appendChild(canvasWrap);
-        card.appendChild(zoomButton);
+
+        /* Desktop: place the zoom control over the centre of the page preview.
+           Mobile keeps the existing button placement and styling unchanged. */
+        if (window.matchMedia("(min-width: 1024px)").matches) {
+          canvasWrap.appendChild(zoomButton);
+        } else {
+          card.appendChild(zoomButton);
+        }
+
         preview.appendChild(card);
 
         const pageInfo = { pageNumber };
@@ -10725,6 +10733,64 @@ html.dark-mode nav.category-nav .category-link.active::after {
   html.light-mode body.wr-desktop-file-active canvas.pdf-preview-canvas {
     background: #ffffff !important;
     background-color: #ffffff !important;
+  }
+}
+</style>
+
+
+<style id="rearrange-desktop-merge-style-centered-zoom-20261202">
+/* Rearrange PDF — match the centred translucent zoom control used in Merge PDF.
+   Desktop only; mobile retains the existing green corner zoom button. */
+@media screen and (min-width: 1024px) {
+  html body #reArrangePdfUploadArea.has-pages .remove-pages-page-canvas-wrap {
+    position: relative !important;
+    isolation: isolate !important;
+  }
+
+  html body #reArrangePdfUploadArea.has-pages .remove-pages-page-canvas-wrap > .re-arrange-page-zoom {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    max-width: 38px !important;
+    max-height: 38px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.38) !important;
+    border-radius: 50% !important;
+    background: rgba(30,36,44,.72) !important;
+    color: #fff !important;
+    font-size: 23px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 9px rgba(0,0,0,.24) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    cursor: pointer !important;
+    z-index: 20 !important;
+    transition: opacity .16s ease, visibility .16s ease, background .16s ease !important;
+  }
+
+  html body #reArrangePdfUploadArea.has-pages .remove-pages-page:hover .re-arrange-page-zoom,
+  html body #reArrangePdfUploadArea.has-pages .remove-pages-page:focus-within .re-arrange-page-zoom {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  html body #reArrangePdfUploadArea.has-pages .remove-pages-page-canvas-wrap > .re-arrange-page-zoom:hover {
+    background: rgba(30,36,44,.92) !important;
+    transform: translate(-50%, -50%) scale(1.06) !important;
   }
 }
 </style>
