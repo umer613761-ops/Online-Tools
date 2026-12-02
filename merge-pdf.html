@@ -7761,18 +7761,43 @@ html.dark-mode .wr-faq-answer {
             "Zoom preview"
           );
 
+          /* Mobile preview action: support touch/pointer and keyboard-generated click.
+             A guard prevents pointerup + click from opening the same modal twice. */
+          let zoomPreviewOpening = false;
+
+          const openThisPDFPreview = function(event) {
+            if (
+              !window.matchMedia("(max-width: 767px)").matches ||
+              zoomPreviewOpening
+            ) {
+              return;
+            }
+
+            if (event) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+
+            zoomPreviewOpening = true;
+
+            Promise.resolve(
+              openPDFZoom(item.file)
+            ).finally(function() {
+              zoomPreviewOpening = false;
+            });
+          };
+
+          largeZoomButton.addEventListener(
+            "pointerup",
+            function(event) {
+              openThisPDFPreview(event);
+            }
+          );
+
           largeZoomButton.addEventListener(
             "click",
             function(event) {
-
-              event.preventDefault();
-
-              event.stopPropagation();
-
-              openPDFZoom(
-                item.file
-              );
-
+              openThisPDFPreview(event);
             }
           );
 
@@ -7831,6 +7856,19 @@ html.dark-mode .wr-faq-answer {
 
           removeButton.textContent =
             "×";
+
+          /* Mobile-only neutral remove button. Inline important styles override
+             legacy red .remove-button declarations while preserving its position. */
+          if (window.matchMedia("(max-width: 767px)").matches) {
+            removeButton.style.setProperty("background", "#454d58", "important");
+            removeButton.style.setProperty("background-color", "#454d58", "important");
+            removeButton.style.setProperty("color", "#f5f7fa", "important");
+            removeButton.style.setProperty("border", "1px solid rgba(255,255,255,.38)", "important");
+            removeButton.style.setProperty("box-shadow", "0 2px 8px rgba(0,0,0,.28)", "important");
+            removeButton.style.setProperty("opacity", "1", "important");
+            removeButton.style.setProperty("visibility", "visible", "important");
+            removeButton.style.setProperty("filter", "none", "important");
+          }
 
 
           removeButton.setAttribute(
@@ -7936,9 +7974,19 @@ html.dark-mode .wr-faq-answer {
           );
 
 
-          card.appendChild(
-            removeButton
-          );
+          /* Keep the remove control in the preview's own top-right corner on desktop.
+             Preserve the original card-level placement on mobile. */
+          if (
+            window.matchMedia("(min-width: 768px)").matches
+          ) {
+            preview.appendChild(
+              removeButton
+            );
+          } else {
+            card.appendChild(
+              removeButton
+            );
+          }
 
 
           pdfGrid.appendChild(
@@ -8030,9 +8078,128 @@ html.dark-mode .wr-faq-answer {
         const maxHeight =
           185;
 
+        const context =
+          canvas.getContext(
+            "2d"
+          );
 
+        /*
+          DESKTOP THUMBNAIL NORMALIZATION
+          Render every PDF page into the same fixed preview canvas.
+          The PDF page itself is fitted proportionally and centered inside it.
+          This prevents unusual source page dimensions from making individual
+          thumbnails appear larger or wider than the others.
+          Mobile keeps the original rendering path below, unchanged.
+        */
+        if (
+          window.matchMedia("(min-width: 768px)").matches
+        ) {
+          const previewBox =
+            canvas.closest(".pdf-preview");
+
+          const frameWidth =
+            previewBox && previewBox.clientWidth
+              ? previewBox.clientWidth
+              : maxWidth;
+
+          const frameHeight =
+            previewBox && previewBox.clientHeight
+              ? previewBox.clientHeight
+              : maxHeight;
+
+          const outputScale =
+            2;
+
+          const targetWidth =
+            Math.max(1, Math.round(frameWidth * outputScale));
+
+          const targetHeight =
+            Math.max(1, Math.round(frameHeight * outputScale));
+
+          const fitScale =
+            Math.min(
+              targetWidth / baseViewport.width,
+              targetHeight / baseViewport.height
+            );
+
+          const viewport =
+            page.getViewport(
+              {
+                scale: fitScale
+              }
+            );
+
+          canvas.width =
+            targetWidth;
+
+          canvas.height =
+            targetHeight;
+
+          canvas.style.setProperty(
+            "width",
+            "100%",
+            "important"
+          );
+
+          canvas.style.setProperty(
+            "height",
+            "100%",
+            "important"
+          );
+
+          canvas.style.setProperty(
+            "max-width",
+            "100%",
+            "important"
+          );
+
+          canvas.style.setProperty(
+            "max-height",
+            "100%",
+            "important"
+          );
+
+          const offsetX =
+            (targetWidth - viewport.width) / 2;
+
+          const offsetY =
+            (targetHeight - viewport.height) / 2;
+
+          context.fillStyle =
+            "#ffffff";
+
+          context.fillRect(
+            0,
+            0,
+            targetWidth,
+            targetHeight
+          );
+
+          await page.render(
+            {
+              canvasContext:
+                context,
+
+              viewport:
+                viewport,
+
+              transform: [
+                1, 0,
+                0, 1,
+                offsetX,
+                offsetY
+              ]
+            }
+          ).promise;
+
+          return;
+        }
+
+        /*
+          Original mobile thumbnail rendering path.
+          Kept unchanged as requested.
+        */
         const scale = 3.0;
-
 
         const viewport =
           page.getViewport(
@@ -8041,24 +8208,15 @@ html.dark-mode .wr-faq-answer {
             }
           );
 
-
-        const context =
-          canvas.getContext(
-            "2d"
-          );
-
-
         canvas.width =
           Math.floor(
             viewport.width
           );
 
-
         canvas.height =
           Math.floor(
             viewport.height
           );
-
 
         await page.render(
           {
@@ -12736,6 +12894,21 @@ html.dark-mode nav.category-nav .category-link.active::after {
 })();
 </script>
 
+
+
+<style id="wrenchoo-merge-mobile-sort-buttons-hide-before-upload-20261201">
+@media screen and (max-width: 767px) {
+  /* Keep A-Z / Z-A hidden in the initial upload state. */
+  html body .merge-sort-toolbar {
+    display: none !important;
+  }
+
+  /* Show the sort controls only after files have been added. */
+  html body #uploadArea.has-files .merge-sort-toolbar.active {
+    display: flex !important;
+  }
+}
+</style>
 </body>
 </html>
 <style>
@@ -14483,6 +14656,395 @@ html.dark-mode nav.category-nav .category-link.active::after {
   html.light-mode body.wr-desktop-file-active canvas.pdf-preview-canvas {
     background: #ffffff !important;
     background-color: #ffffff !important;
+  }
+}
+</style>
+
+
+<style id="merge-desktop-preview-controls-minimal-hover-20261202">
+/* Desktop only: centered zoom action and neutral remove control.
+   Mobile controls and their existing styling are intentionally untouched. */
+@media screen and (min-width: 768px) {
+  html body #uploadArea.has-files #pdfGrid > .pdf-card {
+    position: relative !important;
+  }
+
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .pdf-preview {
+    position: relative !important;
+  }
+
+  /* Centered zoom button */
+  html body #uploadArea.has-files #pdfGrid > .pdf-card .large-preview-zoom {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) scale(.94) !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    max-width: 42px !important;
+    max-height: 42px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.42) !important;
+    border-radius: 50% !important;
+    background: rgba(25,31,40,.76) !important;
+    color: #fff !important;
+    font-size: 27px !important;
+    line-height: 1 !important;
+    box-shadow: 0 3px 12px rgba(0,0,0,.24) !important;
+    backdrop-filter: blur(5px) !important;
+    -webkit-backdrop-filter: blur(5px) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    z-index: 8 !important;
+    transition: opacity .18s ease, transform .18s ease, background .18s ease !important;
+  }
+
+  /* Neutral remove control in the top-right */
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .remove-button {
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    max-width: 30px !important;
+    max-height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.32) !important;
+    border-radius: 50% !important;
+    background: rgba(45,52,62,.82) !important;
+    color: #f3f5f7 !important;
+    font-size: 21px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    z-index: 9 !important;
+    transition: opacity .18s ease, background .18s ease, transform .18s ease !important;
+  }
+
+  /* Reveal both controls when the card is hovered or keyboard-focused. */
+  html body #uploadArea.has-files #pdfGrid > .pdf-card:hover .large-preview-zoom,
+  html body #uploadArea.has-files #pdfGrid > .pdf-card:focus-within .large-preview-zoom,
+  html body #uploadArea.has-files #pdfGrid > .pdf-card:hover > .remove-button,
+  html body #uploadArea.has-files #pdfGrid > .pdf-card:focus-within > .remove-button {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  html body #uploadArea.has-files #pdfGrid > .pdf-card:hover .large-preview-zoom,
+  html body #uploadArea.has-files #pdfGrid > .pdf-card:focus-within .large-preview-zoom {
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+
+  html body #uploadArea.has-files #pdfGrid > .pdf-card .large-preview-zoom:hover {
+    background: rgba(15,21,30,.94) !important;
+    transform: translate(-50%, -50%) scale(1.07) !important;
+  }
+
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .remove-button:hover {
+    background: rgba(75,84,96,.96) !important;
+    transform: scale(1.06) !important;
+  }
+
+  /* Subtle page dimming makes the centered zoom affordance readable. */
+  html body #uploadArea.has-files #pdfGrid > .pdf-card:hover > .pdf-preview canvas {
+    filter: brightness(.82) !important;
+    transition: filter .18s ease !important;
+  }
+
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .pdf-preview canvas {
+    transition: filter .18s ease !important;
+  }
+}
+</style>
+
+
+<style id="merge-desktop-remove-control-anchor-to-preview-20261202">
+@media screen and (min-width: 768px) {
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .pdf-preview {
+    position: relative !important;
+  }
+
+  /* Anchor the neutral × to the actual document preview, not the wider card. */
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .pdf-preview > .remove-button {
+    position: absolute !important;
+    top: 7px !important;
+    right: 7px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    max-width: 30px !important;
+    max-height: 30px !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 12 !important;
+  }
+
+  html body #uploadArea.has-files #pdfGrid > .pdf-card:hover > .pdf-preview > .remove-button,
+  html body #uploadArea.has-files #pdfGrid > .pdf-card:focus-within > .pdf-preview > .remove-button {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .pdf-preview > .remove-button:hover {
+    transform: scale(1.06) !important;
+  }
+}
+</style>
+
+
+<style id="merge-desktop-persistent-neutral-remove-control-20261202">
+@media screen and (min-width: 768px) {
+  /* The remove button is nested inside .pdf-preview on desktop.
+     Keep it visible at all times and override the original red button styling. */
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .pdf-preview > .remove-button {
+    position: absolute !important;
+    top: 7px !important;
+    right: 7px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    max-width: 30px !important;
+    max-height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.32) !important;
+    border-radius: 50% !important;
+    background: rgba(45,52,62,.88) !important;
+    color: #f3f5f7 !important;
+    font-size: 21px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.24) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    z-index: 12 !important;
+    transition: background .18s ease, transform .18s ease !important;
+  }
+
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .pdf-preview > .remove-button:hover {
+    background: rgba(75,84,96,.98) !important;
+    transform: scale(1.06) !important;
+  }
+
+  /* Zoom remains hidden until the preview card is hovered or keyboard-focused. */
+  html body #uploadArea.has-files #pdfGrid > .pdf-card .large-preview-zoom {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  html body #uploadArea.has-files #pdfGrid > .pdf-card:hover .large-preview-zoom,
+  html body #uploadArea.has-files #pdfGrid > .pdf-card:focus-within .large-preview-zoom {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+</style>
+
+
+<style id="merge-mobile-centered-zoom-indicator-grey-remove-20261202">
+@media screen and (max-width: 767px) {
+  /* Mobile preview is the tap target for opening the full document. */
+  html body #uploadArea.has-files #pdfGrid > .pdf-card {
+    position: relative !important;
+  }
+
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .pdf-preview {
+    position: relative !important;
+    cursor: pointer !important;
+  }
+
+  /* Centered zoom icon is an always-visible visual indication only. */
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .pdf-preview > .large-preview-zoom {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    max-width: 38px !important;
+    max-height: 38px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.38) !important;
+    border-radius: 50% !important;
+    background: rgba(30,36,44,.72) !important;
+    color: #fff !important;
+    font-size: 23px !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 9px rgba(0,0,0,.24) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+    z-index: 8 !important;
+  }
+
+  /* Persistent neutral-grey remove control in the top-right corner. */
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .remove-button {
+    position: absolute !important;
+    top: 7px !important;
+    right: 7px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 27px !important;
+    height: 27px !important;
+    min-width: 27px !important;
+    min-height: 27px !important;
+    max-width: 27px !important;
+    max-height: 27px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.34) !important;
+    border-radius: 50% !important;
+    background: rgba(55,62,72,.92) !important;
+    color: #f4f6f8 !important;
+    font-size: 19px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 7px rgba(0,0,0,.22) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    z-index: 12 !important;
+  }
+
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .remove-button:active {
+    background: rgba(75,84,96,.98) !important;
+  }
+}
+</style>
+
+
+<style id="merge-mobile-force-neutral-remove-button-20261202">
+@media screen and (max-width: 767px) {
+  /* Force the existing mobile remove control to use the neutral-grey design.
+     Broad selector intentionally overrides legacy mobile red-button rules. */
+  html body #uploadArea.has-files .pdf-card .remove-button,
+  html body #uploadArea.has-files .pdf-card > .remove-button,
+  html body #uploadArea.has-files .pdf-preview .remove-button {
+    background: #454d58 !important;
+    background-color: #454d58 !important;
+    color: #f5f7fa !important;
+    border: 1px solid rgba(255,255,255,.38) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.28) !important;
+    width: 27px !important;
+    height: 27px !important;
+    min-width: 27px !important;
+    min-height: 27px !important;
+    max-width: 27px !important;
+    max-height: 27px !important;
+    font-size: 19px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+  }
+
+  html body #uploadArea.has-files .pdf-card .remove-button:hover,
+  html body #uploadArea.has-files .pdf-card .remove-button:active {
+    background: #596371 !important;
+    background-color: #596371 !important;
+    color: #ffffff !important;
+  }
+}
+</style>
+
+
+<style id="merge-mobile-zoom-button-hit-target-fix-20261202">
+@media screen and (max-width: 767px) {
+  html body #uploadArea.has-files #pdfGrid .pdf-card > .pdf-preview {
+    position: relative !important;
+    isolation: isolate !important;
+  }
+
+  html body #uploadArea.has-files #pdfGrid .pdf-card > .pdf-preview > .large-preview-zoom {
+    position: absolute !important;
+    z-index: 99999 !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    cursor: pointer !important;
+  }
+}
+</style>
+
+
+<style id="merge-mobile-zoom-only-tap-neutral-remove-20261202">
+@media screen and (max-width: 767px) {
+  /* The document surface itself is not a preview-opening control. */
+  html body #uploadArea.has-files #pdfGrid .pdf-card > .pdf-preview {
+    cursor: default !important;
+  }
+
+  /* Only the centred zoom button receives taps to open the modal. */
+  html body #uploadArea.has-files #pdfGrid .pdf-card > .pdf-preview > .large-preview-zoom {
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    cursor: pointer !important;
+    z-index: 99999 !important;
+  }
+
+  /* Keep the × grey in every interaction state; do not alter its placement. */
+  html body #uploadArea.has-files #pdfGrid .pdf-card .remove-button,
+  html body #uploadArea.has-files #pdfGrid .pdf-card .remove-button:hover,
+  html body #uploadArea.has-files #pdfGrid .pdf-card .remove-button:active,
+  html body #uploadArea.has-files #pdfGrid .pdf-card .remove-button:focus {
+    background: #454d58 !important;
+    background-color: #454d58 !important;
+    color: #f5f7fa !important;
+    border-color: rgba(255,255,255,.38) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.28) !important;
+    filter: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
 }
 </style>
