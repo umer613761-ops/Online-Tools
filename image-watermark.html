@@ -6353,10 +6353,12 @@ html.dark-mode .wr-before-after strong { color:#c3ccd5; }
       <button class="wr-feedback-choice" type="button" data-feedback-choice="yes">
         <span class="wr-feedback-choice-icon" aria-hidden="true">👍</span>
         <span>Yes, perfectly</span>
+        <span class="wr-feedback-vote-count" data-vote-count="up" aria-label="Thumbs up votes">0</span>
       </button>
       <button class="wr-feedback-choice" type="button" data-feedback-choice="no">
         <span class="wr-feedback-choice-icon" aria-hidden="true">👎</span>
         <span>Not quite</span>
+        <span class="wr-feedback-vote-count" data-vote-count="down" aria-label="Thumbs down votes">0</span>
       </button>
     </div>
     <div class="wr-feedback-followup" hidden>
@@ -6438,6 +6440,12 @@ html.dark-mode .wr-before-after strong { color:#c3ccd5; }
     box-shadow: 0 0 0 2px rgba(35,148,71,.13);
   }
   .wr-feedback-choice-icon { font-size: 19px; line-height: 1; }
+  .wr-feedback-vote-count {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 24px; height: 22px; padding: 0 6px;
+    border-radius: 999px; background: rgba(148,163,184,.16);
+    color: inherit; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
   .wr-feedback-followup {
     max-width: 520px;
     margin: 20px auto 0;
@@ -6519,15 +6527,14 @@ html.dark-mode .wr-before-after strong { color:#c3ccd5; }
     const card = document.getElementById('wrenchoo-feedback-card');
     if (!card || card.dataset.initialized === 'true') return;
     card.dataset.initialized = 'true';
-
     const choices = Array.from(card.querySelectorAll('[data-feedback-choice]'));
     const followup = card.querySelector('.wr-feedback-followup');
     const textarea = card.querySelector('textarea');
     const counter = card.querySelector('.wr-feedback-counter');
     const submit = card.querySelector('.wr-feedback-submit');
     const status = card.querySelector('.wr-feedback-status');
-    let selectedRating = 0;
-
+    let selectedVote = '';
+    let voteSaved = false;
     const getVisitorId = () => {
       const key = 'wrenchoo-feedback-visitor-id';
       try {
@@ -6544,42 +6551,59 @@ html.dark-mode .wr-before-after strong { color:#c3ccd5; }
         return 'wrenchoo_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
       }
     };
-
+    const requestVote = async (vote, review = '') => {
+      const response = await fetch('/api/ratings/' + encodeURIComponent(card.dataset.toolSlug), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ visitor_id: getVisitorId(), vote, review })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Your feedback could not be saved right now.');
+      const up = card.querySelector('[data-vote-count="up"]');
+      const down = card.querySelector('[data-vote-count="down"]');
+      if (up) up.textContent = Number(result.thumbs_up || 0).toLocaleString();
+      if (down) down.textContent = Number(result.thumbs_down || 0).toLocaleString();
+      return result;
+    };
+    const loadCounts = async () => {
+      try {
+        const response = await fetch('/api/ratings/' + encodeURIComponent(card.dataset.toolSlug));
+        const result = await response.json();
+        if (!response.ok || !result.ok) return;
+        const up = card.querySelector('[data-vote-count="up"]');
+        const down = card.querySelector('[data-vote-count="down"]');
+        if (up) up.textContent = Number(result.thumbs_up || 0).toLocaleString();
+        if (down) down.textContent = Number(result.thumbs_down || 0).toLocaleString();
+      } catch (_) { /* Keep zero placeholders if counts cannot be loaded. */ }
+    };
+    loadCounts();
     choices.forEach(button => {
-      button.addEventListener('click', () => {
-        selectedRating = button.dataset.feedbackChoice === 'yes' ? 5 : 1;
-        choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
-        followup.hidden = false;
-        status.textContent = '';
-        textarea.focus();
+      button.addEventListener('click', async () => {
+        selectedVote = button.dataset.feedbackChoice === 'yes' ? 'up' : 'down';
+        choices.forEach(choice => { choice.setAttribute('aria-pressed', String(choice === button)); choice.disabled = true; });
+        status.textContent = 'Recording your vote…';
+        try {
+          await requestVote(selectedVote);
+          voteSaved = true;
+          followup.hidden = false;
+          status.textContent = 'Your vote has been counted. Want to tell us more?';
+          textarea.focus();
+        } catch (error) {
+          status.textContent = error.message || 'Your vote could not be saved. Please try again.';
+          choices.forEach(choice => { choice.disabled = false; });
+        }
       });
     });
-
-    textarea.addEventListener('input', () => {
-      counter.textContent = textarea.value.length + ' / 500';
-    });
-
+    textarea.addEventListener('input', () => { counter.textContent = textarea.value.length + ' / 500'; });
     submit.addEventListener('click', async () => {
-      if (!selectedRating) return;
+      if (!selectedVote || !voteSaved) return;
       submit.disabled = true;
-      status.textContent = 'Sending your feedback…';
+      status.textContent = 'Sending your comment…';
       try {
-        const response = await fetch('/api/ratings/' + encodeURIComponent(card.dataset.toolSlug), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            visitor_id: getVisitorId(),
-            rating: selectedRating,
-            review: textarea.value.trim()
-          })
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || !result.ok) throw new Error(result.error || 'Your feedback could not be saved right now.');
-        card.querySelector('.wr-feedback-choices').hidden = true;
+        await requestVote(selectedVote, textarea.value.trim());
         followup.hidden = true;
         status.textContent = 'Thank you! Your feedback has been received.';
       } catch (error) {
-        status.textContent = error.message || 'Your feedback could not be saved right now. Please try again.';
+        status.textContent = error.message || 'Your comment could not be saved. Please try again.';
         submit.disabled = false;
       }
     });
