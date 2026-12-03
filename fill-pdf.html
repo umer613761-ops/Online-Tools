@@ -5353,8 +5353,256 @@ html.dark-mode body .top-header { background: transparent !important; }
     </span>
     <span>Your files never leave your device</span>
   </div>
-  <p>Your privacy matters. Files are processed securely on your device.</p>
+<p>Your privacy matters. Files are processed securely on your device.</p>
 </div>
+
+<section class="wr-feedback-card" id="wrenchoo-feedback-card" data-tool-slug="blur-censorship-tool" aria-labelledby="wr-feedback-title">
+  <div class="wr-feedback-inner">
+    <div class="wr-feedback-copy">
+      <h2 id="wr-feedback-title">Did this tool do what you needed?</h2>
+      <p>Your feedback helps us make Wrenchoo better.</p>
+    </div>
+    <div class="wr-feedback-choices" role="group" aria-label="Was this tool helpful?">
+      <button class="wr-feedback-choice" type="button" data-feedback-choice="yes">
+        <span class="wr-feedback-choice-icon" aria-hidden="true">👍</span>
+        <span>Yes, perfectly</span>
+      </button>
+      <button class="wr-feedback-choice" type="button" data-feedback-choice="no">
+        <span class="wr-feedback-choice-icon" aria-hidden="true">👎</span>
+        <span>Not quite</span>
+      </button>
+    </div>
+    <div class="wr-feedback-followup" hidden>
+      <label class="wr-feedback-label" for="wr-feedback-comment">Tell us a little more <span>(optional)</span></label>
+      <textarea id="wr-feedback-comment" maxlength="500" rows="3" placeholder="What worked well, or what could we improve?"></textarea>
+      <div class="wr-feedback-footer">
+        <span class="wr-feedback-counter">0 / 500</span>
+        <button class="wr-feedback-submit" type="button">Send feedback</button>
+      </div>
+    </div>
+    <p class="wr-feedback-status" aria-live="polite"></p>
+  </div>
+</section>
+<style id="wrenchoo-feedback-card-concept3">
+/* Concept 3 feedback panel — desktop only */
+.wr-feedback-card { display: none; }
+@media screen and (min-width: 1024px) {
+  .wr-feedback-card {
+    display: block;
+    width: min(760px, calc(100% - 40px));
+    margin: 42px auto 28px;
+    color: #edf1f5;
+    font-family: inherit;
+  }
+  .wr-feedback-inner {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 24px 28px;
+    border: 1px solid rgba(148,163,184,.28);
+    border-radius: 16px;
+    background: #25282b;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,.10);
+  }
+  .wr-feedback-copy h2 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: inherit;
+  }
+  .wr-feedback-copy p {
+    margin: 7px 0 19px;
+    color: #aeb8c3;
+    font-size: 14px;
+  }
+  .wr-feedback-choices {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .wr-feedback-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 190px;
+    min-height: 48px;
+    padding: 10px 18px;
+    border: 1px solid rgba(148,163,184,.38);
+    border-radius: 10px;
+    background: #30363d;
+    color: #f4f6f8;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: border-color .16s ease, background .16s ease, transform .16s ease;
+  }
+  .wr-feedback-choice:hover {
+    border-color: #239447;
+    background: #35433b;
+    transform: translateY(-1px);
+  }
+  .wr-feedback-choice[aria-pressed="true"] {
+    border-color: #239447;
+    background: rgba(35,148,71,.18);
+    box-shadow: 0 0 0 2px rgba(35,148,71,.13);
+  }
+  .wr-feedback-choice-icon { font-size: 19px; line-height: 1; }
+  .wr-feedback-followup {
+    max-width: 520px;
+    margin: 20px auto 0;
+    text-align: left;
+  }
+  .wr-feedback-label {
+    display: block;
+    margin: 0 0 8px;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .wr-feedback-label span { color: #9ba6b2; font-weight: 400; }
+  .wr-feedback-followup textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-height: 78px;
+    resize: vertical;
+    padding: 11px 12px;
+    border: 1px solid rgba(148,163,184,.38);
+    border-radius: 9px;
+    outline: none;
+    background: #1f2327;
+    color: #f4f6f8;
+    font: inherit;
+    font-size: 13px;
+  }
+  .wr-feedback-followup textarea:focus { border-color: #239447; box-shadow: 0 0 0 2px rgba(35,148,71,.15); }
+  .wr-feedback-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 9px; }
+  .wr-feedback-counter { color: #9ba6b2; font-size: 11px; }
+  .wr-feedback-submit {
+    border: 0;
+    border-radius: 8px;
+    padding: 9px 16px;
+    background: #16833b;
+    color: white;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .wr-feedback-submit:hover { background: #1b9746; }
+  .wr-feedback-submit:disabled { opacity: .6; cursor: wait; }
+  .wr-feedback-status { min-height: 0; margin: 0; color: #aeb8c3; font-size: 13px; }
+  .wr-feedback-status:not(:empty) { margin-top: 12px; }
+  html.light-mode .wr-feedback-inner,
+  html:not(.dark-mode) body:not(.dark-mode) .wr-feedback-inner {
+    background: #f7f9fb;
+    border-color: #dce2e8;
+    color: #202832;
+    box-shadow: 0 8px 22px rgba(31,45,61,.06);
+  }
+  html.light-mode .wr-feedback-copy p,
+  html:not(.dark-mode) body:not(.dark-mode) .wr-feedback-copy p { color: #687584; }
+  html.light-mode .wr-feedback-choice,
+  html:not(.dark-mode) body:not(.dark-mode) .wr-feedback-choice {
+    background: #fff;
+    border-color: #d5dde5;
+    color: #27313b;
+  }
+  html.light-mode .wr-feedback-choice:hover,
+  html:not(.dark-mode) body:not(.dark-mode) .wr-feedback-choice:hover { background: #eff8f1; border-color: #239447; }
+  html.light-mode .wr-feedback-choice[aria-pressed="true"],
+  html:not(.dark-mode) body:not(.dark-mode) .wr-feedback-choice[aria-pressed="true"] { background: #e8f5ec; }
+  html.light-mode .wr-feedback-followup textarea,
+  html:not(.dark-mode) body:not(.dark-mode) .wr-feedback-followup textarea {
+    background: #fff; color: #202832; border-color: #d5dde5;
+  }
+  html.light-mode .wr-feedback-label span,
+  html:not(.dark-mode) body:not(.dark-mode) .wr-feedback-label span,
+  html.light-mode .wr-feedback-counter,
+  html:not(.dark-mode) body:not(.dark-mode) .wr-feedback-counter { color: #74808d; }
+}
+</style>
+<script id="wrenchoo-feedback-card-concept3-script">
+(() => {
+  const init = () => {
+    const card = document.getElementById('wrenchoo-feedback-card');
+    if (!card || card.dataset.initialized === 'true') return;
+    card.dataset.initialized = 'true';
+
+    const choices = Array.from(card.querySelectorAll('[data-feedback-choice]'));
+    const followup = card.querySelector('.wr-feedback-followup');
+    const textarea = card.querySelector('textarea');
+    const counter = card.querySelector('.wr-feedback-counter');
+    const submit = card.querySelector('.wr-feedback-submit');
+    const status = card.querySelector('.wr-feedback-status');
+    let selectedRating = 0;
+
+    const getVisitorId = () => {
+      const key = 'wrenchoo-feedback-visitor-id';
+      try {
+        let id = localStorage.getItem(key);
+        if (!id) {
+          const bytes = new Uint8Array(16);
+          if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+          else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+          id = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+          localStorage.setItem(key, id);
+        }
+        return id;
+      } catch (_) {
+        return 'wrenchoo_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      }
+    };
+
+    choices.forEach(button => {
+      button.addEventListener('click', () => {
+        selectedRating = button.dataset.feedbackChoice === 'yes' ? 5 : 1;
+        choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+        followup.hidden = false;
+        status.textContent = '';
+        textarea.focus();
+      });
+    });
+
+    textarea.addEventListener('input', () => {
+      counter.textContent = textarea.value.length + ' / 500';
+    });
+
+    submit.addEventListener('click', async () => {
+      if (!selectedRating) return;
+      submit.disabled = true;
+      status.textContent = 'Sending your feedback…';
+      try {
+        const response = await fetch('/api/ratings/' + encodeURIComponent(card.dataset.toolSlug), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            visitor_id: getVisitorId(),
+            rating: selectedRating,
+            review: textarea.value.trim()
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Your feedback could not be saved right now.');
+        card.querySelector('.wr-feedback-choices').hidden = true;
+        followup.hidden = true;
+        status.textContent = 'Thank you! Your feedback has been received.';
+      } catch (error) {
+        status.textContent = error.message || 'Your feedback could not be saved right now. Please try again.';
+        submit.disabled = false;
+      }
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+
 <div class="wr-report-issue"><a class="wr-report-issue-link" href="#wrenchoo-report-modal"><span aria-hidden="true">⚑</span> Report an Issue</a></div>
 </div>
 <style id="fill-pdf-form-functional">
@@ -5667,134 +5915,7 @@ html.dark-mode .fill-pdf-modal-clear,html.dark-mode .fill-pdf-modal-cancel{backg
 </script>
 </div>
 <!-- ADVERTISEMENT -->
-<section aria-labelledby="wrenchoo-ratings-title" class="wr-ratings" data-tool-slug="fill-pdf" id="wrenchoo-ratings">
-<div class="wr-ratings-head">
-<h2 class="wr-ratings-title" id="wrenchoo-ratings-title">Rate this tool</h2>
-<p class="wr-ratings-subtitle">Tell others what you think.</p>
-</div>
-<div class="wr-rating-main">
-<div aria-label="Rate this tool from 1 to 5 stars" class="wr-rating-stars" role="group">
-<button aria-label="1 star" aria-pressed="false" class="wr-rating-star" data-rating="1" type="button">★</button>
-<button aria-label="2 stars" aria-pressed="false" class="wr-rating-star" data-rating="2" type="button">★</button>
-<button aria-label="3 stars" aria-pressed="false" class="wr-rating-star" data-rating="3" type="button">★</button>
-<button aria-label="4 stars" aria-pressed="false" class="wr-rating-star" data-rating="4" type="button">★</button>
-<button aria-label="5 stars" aria-pressed="false" class="wr-rating-star" data-rating="5" type="button">★</button>
-</div>
-<p class="wr-rating-feedback-line">Your feedback helps us improve.</p>
-<button aria-expanded="false" class="wr-rating-write" type="button">Write a review</button>
-</div>
-<div aria-live="polite" class="wr-ratings-summary"></div>
-<div class="wr-rating-form">
-<label class="sr-only" for="wrenchoo-review-fill-pdf">Optional review</label>
-<textarea class="wr-rating-review" id="wrenchoo-review-fill-pdf" maxlength="500" placeholder="Write your review (optional)"></textarea>
-<div class="wr-rating-actions">
-<button class="wr-rating-submit" type="button">Submit review</button>
-<button class="wr-rating-cancel" type="button">Cancel</button>
-</div>
-<div aria-live="polite" class="wr-rating-message"></div>
-</div>
-<div aria-live="polite" class="wr-reviews"></div>
-<style id="wrenchoo-faq-accordion">
-/* Wrenchoo FAQ — clean expandable accordion */
-.wr-faq {
-  width: 100%;
-  max-width: none;
-  margin: 0 0 42px;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: inherit;
-}
-.wr-faq-title {
-  margin: 0 0 14px;
-  font-size: 22px;
-  line-height: 1.25;
-  font-weight: 700;
-  color: #24354b;
-}
-.wr-faq-list {
-  border-top: 1px solid rgba(36,53,75,.18);
-}
-.wr-faq-item {
-  margin: 0;
-  border-bottom: 1px solid rgba(36,53,75,.18);
-}
-.wr-faq-item summary {
-  list-style: none;
-  cursor: pointer;
-  position: relative;
-  padding: 16px 42px 16px 0;
-  font-size: 16px;
-  line-height: 1.4;
-  font-weight: 600;
-  color: #24354b;
-}
-.wr-faq-item summary::-webkit-details-marker { display:none; }
-.wr-faq-item summary::after {
-  content: "+";
-  position: absolute;
-  right: 4px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 22px;
-  line-height: 1;
-  font-weight: 400;
-  color: #667789;
-}
-.wr-faq-item[open] summary::after { content: "−"; }
-.wr-faq-answer {
-  margin: -2px 0 0;
-  padding: 0 42px 17px 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #536579;
-}
-html.dark-mode .wr-faq-title,
-html.dark-mode .wr-faq-item summary {
-  color: #eef3f7;
-}
-html.dark-mode .wr-faq-list,
-html.dark-mode .wr-faq-item {
-  border-color: rgba(255,255,255,.16);
-}
-html.dark-mode .wr-faq-item summary::after {
-  color: #aeb8c2;
-}
-html.dark-mode .wr-faq-answer {
-  color: #c3ccd5;
-}
-@media (max-width:700px) {
-  .wr-faq { margin-bottom: 22px; }
-  .wr-faq-title { font-size: 21px; }
-  .wr-faq-item summary { padding: 14px 36px 14px 0; font-size: 15px; }
-  .wr-faq-answer { padding-right: 36px; font-size: 14px; }
-}
-</style>
-<section aria-labelledby="wr-faq-title" class="wr-faq">
-<h2 class="wr-faq-title" id="wr-faq-title">Frequently Asked Questions</h2>
-<div class="wr-faq-list">
-<details class="wr-faq-item">
-<summary>What does this tool do?</summary>
-<div class="wr-faq-answer">Fill supported fillable PDF forms directly in your browser.</div>
-</details>
-<details class="wr-faq-item">
-<summary>How do I fill a PDF form?</summary>
-<div class="wr-faq-answer">Upload the form, enter information into its fillable fields, and download the completed PDF.</div>
-</details>
-<details class="wr-faq-item">
-<summary>Can I fill text fields and checkboxes?</summary>
-<div class="wr-faq-answer">Yes. Supported form fields can be completed using the controls provided by the tool.</div>
-</details>
-<details class="wr-faq-item">
-<summary>Will the original form be changed?</summary>
-<div class="wr-faq-answer">No. The completed version is created separately.</div>
-</details>
-<details class="wr-faq-item">
-<summary>Is Fill PDF free?</summary>
-<div class="wr-faq-answer">Yes. Wrenchoo provides the tool for free.</div>
-</details>
-</div>
-</section>
-</section>
+
 </div>
 </main>
 <!-- ========================================
@@ -6384,7 +6505,7 @@ html.dark-mode main .tool-description {
   }
 }
 </style>
-<script defer="" src="wrenchoo-ratings.js"></script>
+
 <style id="wrenchoo-align-ad-with-tool-heading">
 /* Align the desktop ad with the tool heading below the two-row tool navigation. */
 @media (min-width: 1201px) {
@@ -9848,6 +9969,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 })();
 </script>
+
 </body>
 </html>
 <style>
@@ -11237,6 +11359,7 @@ html.dark-mode nav.category-nav .category-link.active::after {
 </style>
 <style id="desktop-rating-faq-removal">
 @media (min-width: 768px) {
+  html body .wr-ratings, html body #wrenchoo-ratings, html body .wr-rating-main, html body .wr-rating-actions, html body .wr-rating-form, html body .wr-rating-placement-ready, html body .wr-reviews,
   html body .wr-faq, html body .wr-faq-menu, html body .wr-faq-list, html body .wr-faq-item, html body .wr-faq-title, html body .wr-faq-menu-trigger {
     display: none !important;
   }

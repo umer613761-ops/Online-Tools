@@ -5525,47 +5525,7 @@ html.dark-mode .wr-before-after strong { color:#c3ccd5; }
 <div class="wr-report-issue"><a href="#wrenchoo-report-modal" class="wr-report-issue-link"><span aria-hidden="true">⚑</span> Report an Issue</a></div>
 
 </div><div class="wr-hidden" id="editor"><div class="wr-status" id="info"></div><p class="wr-note">The image is re-encoded to strip embedded metadata such as EXIF camera and location information.</p><div class="wr-tool-actions"><button class="wr-action-btn" id="download">Download Clean Image</button><button class="wr-action-btn secondary" id="reset">Cancel</button></div></div></div>
-<section aria-labelledby="wrenchoo-ratings-title" class="wr-ratings" data-tool-slug="image-metadata-remover" id="wrenchoo-ratings">
-<div class="wr-ratings-head">
-<h2 class="wr-ratings-title" id="wrenchoo-ratings-title">Rate this tool</h2>
-<p class="wr-ratings-subtitle">Tell others what you think.</p>
 </div>
-<div class="wr-rating-main">
-<div aria-label="Rate this tool from 1 to 5 stars" class="wr-rating-stars" role="group">
-<button aria-label="1 star" aria-pressed="false" class="wr-rating-star" data-rating="1" type="button">★</button>
-<button aria-label="2 stars" aria-pressed="false" class="wr-rating-star" data-rating="2" type="button">★</button>
-<button aria-label="3 stars" aria-pressed="false" class="wr-rating-star" data-rating="3" type="button">★</button>
-<button aria-label="4 stars" aria-pressed="false" class="wr-rating-star" data-rating="4" type="button">★</button>
-<button aria-label="5 stars" aria-pressed="false" class="wr-rating-star" data-rating="5" type="button">★</button>
-</div>
-<button aria-expanded="false" class="wr-rating-write" type="button">Write a review</button>
-</div>
-<div aria-live="polite" class="wr-ratings-summary"></div>
-<div class="wr-rating-form">
-<label class="sr-only" for="wrenchoo-review-image-metadata-remover">Optional review</label>
-<textarea class="wr-rating-review" id="wrenchoo-review-image-metadata-remover" maxlength="500" placeholder="Write your review (optional)"></textarea>
-<div class="wr-rating-actions"><button class="wr-rating-submit" type="button">Submit review</button><button class="wr-rating-cancel" type="button">Cancel</button></div>
-<div aria-live="polite" class="wr-rating-message"></div>
-</div>
-<div aria-live="polite" class="wr-reviews"></div>
-<style id="wrenchoo-faq-accordion">
-/* Exact Wrenchoo image-tool FAQ styling */
-.wr-faq { width:100%; max-width:none; margin:0 0 42px; padding:0; box-sizing:border-box; font-family:inherit; }
-.wr-faq-title { margin:0 0 14px; font-size:24px; line-height:1.25; font-weight:700; color:#24354b; }
-.wr-faq-list { border-top:1px solid rgba(36,53,75,.18); }
-.wr-faq-item { margin:0; border-bottom:1px solid rgba(36,53,75,.18); }
-.wr-faq-item summary { list-style:none; cursor:pointer; position:relative; padding:16px 42px 16px 0; font-size:16px; line-height:1.4; font-weight:600; color:#24354b; }
-.wr-faq-item summary::-webkit-details-marker { display:none; }
-.wr-faq-item summary::after { content:"+"; position:absolute; right:4px; top:50%; transform:translateY(-50%); font-size:22px; line-height:1; font-weight:400; color:#667789; }
-.wr-faq-item[open] summary::after { content:"−"; }
-.wr-faq-answer { margin:-2px 0 0; padding:0 42px 17px 0; font-size:14px; line-height:1.6; color:#536579; }
-html.dark-mode .wr-faq-title, html.dark-mode .wr-faq-item summary { color:#eef3f7; }
-html.dark-mode .wr-faq-list, html.dark-mode .wr-faq-item { border-color:rgba(255,255,255,.16); }
-html.dark-mode .wr-faq-item summary::after { color:#aeb8c2; }
-html.dark-mode .wr-faq-answer { color:#c3ccd5; }
-@media (max-width:700px) { .wr-faq { margin-bottom:32px; } .wr-faq-title { font-size:21px; } .wr-faq-item summary { padding:14px 36px 14px 0; font-size:15px; } .wr-faq-answer { padding-right:36px; font-size:14px; } }
-</style>
-<section aria-labelledby="wr-faq-title" class="wr-faq"><h2 class="wr-faq-title" id="wr-faq-title">Frequently Asked Questions</h2><div class="wr-faq-list"><details class="wr-faq-item"><summary>What does Image Metadata Remover do?</summary><div class="wr-faq-answer">It removes embedded metadata from an image by creating a clean copy.</div></details><details class="wr-faq-item"><summary>What kind of metadata can be removed?</summary><div class="wr-faq-answer">Common embedded information such as EXIF camera details, timestamps and GPS data can be removed.</div></details><details class="wr-faq-item"><summary>Does it change the image itself?</summary><div class="wr-faq-answer">The visible image is preserved as closely as possible, although re-encoding can slightly affect file size or compression.</div></details><details class="wr-faq-item"><summary>Does it remove GPS location data?</summary><div class="wr-faq-answer">Yes. Re-encoding removes embedded GPS metadata.</div></details><details class="wr-faq-item"><summary>Is Image Metadata Remover free?</summary><div class="wr-faq-answer">Yes. It is free to use.</div></details></div></section></section></div>
 
 </div>
 </main><footer aria-label="Mobile footer" class="mobile-footer">
@@ -5650,7 +5610,7 @@ html.dark-mode .wr-faq-answer { color:#c3ccd5; }
     updateThemeIcon();
 </script>
 <script>(() => {const input=document.getElementById('fileInput'),panel=document.getElementById('uploadPanel'),previewArea=document.getElementById('imagePreview'),editor=document.getElementById('editor'),img=document.getElementById('preview'),info=document.getElementById('info');let file,previewUrl;input.onchange=()=>{file=input.files[0];if(!file)return;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);img.onload=()=>{info.textContent=`Ready to remove metadata from ${file.name}`;panel.classList.add('has-image');editor.classList.remove('wr-hidden');};img.onerror=()=>{panel.classList.remove('has-image');editor.classList.add('wr-hidden');};img.src=previewUrl};document.getElementById('download').onclick=()=>{if(!file)return;const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);const type=file.type==='image/jpeg'?'image/jpeg':'image/png';c.toBlob(b=>{if(!b){URL.revokeObjectURL(u);return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(file.name.replace(/\.[^.]+$/,'')||'image')+'-clean.'+(type==='image/jpeg'?'jpg':'png');a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);document.getElementById('reset').click()},1000);URL.revokeObjectURL(u)},type,.95)};im.src=u};document.getElementById('reset').onclick=()=>{input.value='';file=null;if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}img.removeAttribute('src');panel.classList.remove('has-image');editor.classList.add('wr-hidden');info.textContent='';};})();</script>
-<script defer="" src="wrenchoo-ratings.js"></script>
+
 <style id="toolnest-dark-upload-preview-exact-final-watermark">
 /* Match Image Compressor dark-mode upload surface exactly. */
 html.dark-mode .tn-shared-upload-area,
