@@ -147,7 +147,7 @@ def root():
     # Serve the Wrenchoo frontend from the same Railway service as the API.
     # This keeps the custom domain as the public website while /api/* remains
     # the conversion backend.
-    return send_from_directory(Path(__file__).resolve().parent, "index.html")
+    return send_from_directory(Path(__file__).resolve().parent, "home.html")
 
 
 @app.get("/<path:filename>")
