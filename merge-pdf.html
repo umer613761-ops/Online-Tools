@@ -7769,7 +7769,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 card.classList.add("mobile-touch-dragging");
                 /* Let hit-testing see the card underneath the dragged preview. */
                 card.style.pointerEvents = "none";
-              }, 180);
+              }, 220);
             },
             { passive: true }
           );
@@ -13238,8 +13238,17 @@ html.dark-mode nav.category-nav .category-link.active::after {
 
 <style id="wrenchoo-merge-mobile-touch-reorder-20261205">
 @media screen and (max-width: 767px) {
+  /* Reserve touch gestures on preview cards for the reorder interaction.
+     This prevents the browser from taking over a vertical drag as page scroll. */
   #uploadArea.has-files #pdfGrid .pdf-card {
-    touch-action: pan-y;
+    touch-action: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+  }
+
+  #uploadArea.has-files #pdfGrid .pdf-card canvas {
+    pointer-events: none;
+    -webkit-user-drag: none;
   }
 
   #uploadArea.has-files #pdfGrid .pdf-card.mobile-touch-dragging {
