@@ -7784,170 +7784,86 @@ document.addEventListener('DOMContentLoaded', function () {
           );
 
 
-          /* MOBILE TOUCH REORDER
-             Native HTML drag-and-drop is not supported reliably on touch devices.
-             A short hold starts a drag; moving over another card changes its position. */
-          let mobileTouchStartX = 0;
-          let mobileTouchStartY = 0;
-          let mobileTouchDragActive = false;
-          let mobileTouchDragTimer = null;
-          let mobileTouchTargetId = null;
-          let mobileTouchPointerId = null;
+          /* MOBILE POINTER REORDER
+             Use Pointer Events directly on the dedicated grip. This avoids the
+             long-press timeout and touch-event cancellation that prevented the
+             previous handle from initiating a reliable drag on phones. */
+          let mobilePointerId = null;
+          let mobilePointerTargetId = null;
+          let mobilePointerDragActive = false;
 
-          /* Mobile reorder uses document-level touch tracking. This is important:
-             after the hold activates, hit-testing can move away from the source card,
-             so a card-level touchend may never fire on some mobile browsers. */
-          card.addEventListener(
-            "touchstart",
-            function(event) {
-              if (
-                !window.matchMedia("(max-width: 767px)").matches ||
-                !event.touches ||
-                event.touches.length !== 1 ||
-                (event.target && event.target.closest("button") &&
-                 !event.target.closest(".mobile-pdf-drag-handle"))
-              ) {
-                return;
+          mobileDragHandle.addEventListener("pointerdown", function(event) {
+            if (!window.matchMedia("(max-width: 767px)").matches) return;
+            if (event.pointerType === "mouse" || event.button !== 0) return;
+            event.preventDefault();
+            event.stopPropagation();
+            mobilePointerId = event.pointerId;
+            mobilePointerDragActive = true;
+            mobilePointerTargetId = null;
+            draggedId = item.id;
+            card.classList.add("dragging", "mobile-touch-dragging");
+            try { mobileDragHandle.setPointerCapture(event.pointerId); } catch (e) {}
+          });
+
+          document.addEventListener("pointermove", function(event) {
+            if (!mobilePointerDragActive || event.pointerId !== mobilePointerId) return;
+            event.preventDefault();
+            const stack = document.elementsFromPoint
+              ? document.elementsFromPoint(event.clientX, event.clientY)
+              : [document.elementFromPoint(event.clientX, event.clientY)];
+            let targetCard = null;
+            for (const node of stack) {
+              const candidate = node && node.closest ? node.closest("#pdfGrid .pdf-card") : null;
+              if (candidate && candidate !== card) { targetCard = candidate; break; }
+            }
+            mobilePointerTargetId = targetCard ? targetCard.dataset.id : null;
+            pdfGrid.querySelectorAll(".pdf-card").forEach(function(otherCard) {
+              otherCard.classList.toggle("mobile-touch-drop-target", otherCard.dataset.id === mobilePointerTargetId);
+            });
+          }, { passive: false, capture: true });
+
+          document.addEventListener("pointerup", function(event) {
+            if (!mobilePointerDragActive || event.pointerId !== mobilePointerId) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const stack = document.elementsFromPoint
+              ? document.elementsFromPoint(event.clientX, event.clientY)
+              : [document.elementFromPoint(event.clientX, event.clientY)];
+            let targetCard = null;
+            for (const node of stack) {
+              const candidate = node && node.closest ? node.closest("#pdfGrid .pdf-card") : null;
+              if (candidate && candidate !== card) { targetCard = candidate; break; }
+            }
+            const targetId = targetCard ? targetCard.dataset.id : mobilePointerTargetId;
+            if (targetId && targetId !== item.id) {
+              const fromIndex = pdfFiles.findIndex(function(pdf) { return pdf.id === item.id; });
+              const toIndex = pdfFiles.findIndex(function(pdf) { return pdf.id === targetId; });
+              if (fromIndex !== -1 && toIndex !== -1) {
+                const movedFile = pdfFiles.splice(fromIndex, 1)[0];
+                pdfFiles.splice(toIndex, 0, movedFile);
               }
+            }
+            mobilePointerDragActive = false;
+            mobilePointerId = null;
+            mobilePointerTargetId = null;
+            draggedId = null;
+            suppressUploadClick = true;
+            document.documentElement.classList.add("merge-mobile-suppress-next-click");
+            setTimeout(function() {
+              suppressUploadClick = false;
+              document.documentElement.classList.remove("merge-mobile-suppress-next-click");
+            }, 500);
+            renderPDFs();
+          }, { capture: true });
 
-              const touch = event.touches[0];
-              mobileTouchStartX = touch.clientX;
-              mobileTouchStartY = touch.clientY;
-              mobileTouchDragActive = false;
-              mobileTouchPointerId = touch.identifier;
-              mobileTouchTargetId = null;
-
-              clearTimeout(mobileTouchDragTimer);
-              mobileTouchDragTimer = setTimeout(function() {
-                mobileTouchDragActive = true;
-                draggedId = item.id;
-                mobileTouchTargetId = null;
-                card.classList.add("dragging", "mobile-touch-dragging");
-              }, 220);
-            },
-            { passive: true }
-          );
-
-          document.addEventListener(
-            "touchmove",
-            function(event) {
-              if (!mobileTouchPointerId || !event.touches || event.touches.length !== 1) {
-                return;
-              }
-
-              const touch = Array.from(event.touches).find(function(t) {
-                return t.identifier === mobileTouchPointerId;
-              });
-              if (!touch) return;
-
-              const dx = touch.clientX - mobileTouchStartX;
-              const dy = touch.clientY - mobileTouchStartY;
-
-              if (!mobileTouchDragActive && Math.hypot(dx, dy) > 9) {
-                clearTimeout(mobileTouchDragTimer);
-                mobileTouchPointerId = null;
-                return;
-              }
-              if (!mobileTouchDragActive) return;
-
-              event.preventDefault();
-
-              /* Ignore the dragged source and find the card underneath it. */
-              const stack = document.elementsFromPoint
-                ? document.elementsFromPoint(touch.clientX, touch.clientY)
-                : [document.elementFromPoint(touch.clientX, touch.clientY)];
-              let targetCard = null;
-              for (const node of stack) {
-                const candidate = node && node.closest
-                  ? node.closest("#pdfGrid .pdf-card")
-                  : null;
-                if (candidate && candidate !== card) {
-                  targetCard = candidate;
-                  break;
-                }
-              }
-
-              mobileTouchTargetId = targetCard ? targetCard.dataset.id : null;
-              pdfGrid.querySelectorAll(".pdf-card").forEach(function(otherCard) {
-                otherCard.classList.toggle(
-                  "mobile-touch-drop-target",
-                  otherCard.dataset.id === mobileTouchTargetId
-                );
-              });
-            },
-            { passive: false, capture: true }
-          );
-
-          document.addEventListener(
-            "touchend",
-            function(event) {
-              if (!mobileTouchPointerId) return;
-              const touch = event.changedTouches && Array.from(event.changedTouches).find(function(t) {
-                return t.identifier === mobileTouchPointerId;
-              });
-              if (!touch) return;
-
-              clearTimeout(mobileTouchDragTimer);
-              mobileTouchPointerId = null;
-
-              if (!mobileTouchDragActive) return;
-
-              event.preventDefault();
-              event.stopPropagation();
-
-              const stack = document.elementsFromPoint
-                ? document.elementsFromPoint(touch.clientX, touch.clientY)
-                : [document.elementFromPoint(touch.clientX, touch.clientY)];
-              let targetCard = null;
-              for (const node of stack) {
-                const candidate = node && node.closest
-                  ? node.closest("#pdfGrid .pdf-card")
-                  : null;
-                if (candidate && candidate !== card) {
-                  targetCard = candidate;
-                  break;
-                }
-              }
-              const targetId = targetCard
-                ? targetCard.dataset.id
-                : mobileTouchTargetId;
-
-              if (targetId && targetId !== item.id) {
-                const fromIndex = pdfFiles.findIndex(function(pdf) { return pdf.id === item.id; });
-                const toIndex = pdfFiles.findIndex(function(pdf) { return pdf.id === targetId; });
-                if (fromIndex !== -1 && toIndex !== -1) {
-                  const movedFile = pdfFiles.splice(fromIndex, 1)[0];
-                  pdfFiles.splice(toIndex, 0, movedFile);
-                }
-              }
-
-              mobileTouchDragActive = false;
-              mobileTouchTargetId = null;
-              draggedId = null;
-              suppressUploadClick = true;
-              document.documentElement.classList.add("merge-mobile-suppress-next-click");
-              setTimeout(function() {
-                suppressUploadClick = false;
-                document.documentElement.classList.remove("merge-mobile-suppress-next-click");
-              }, 500);
-              renderPDFs();
-            },
-            { passive: false, capture: true }
-          );
-
-          document.addEventListener(
-            "touchcancel",
-            function(event) {
-              if (!mobileTouchPointerId) return;
-              clearTimeout(mobileTouchDragTimer);
-              mobileTouchPointerId = null;
-              mobileTouchDragActive = false;
-              mobileTouchTargetId = null;
-              draggedId = null;
-              card.classList.remove("dragging", "mobile-touch-dragging", "mobile-touch-drop-target");
-            },
-            { passive: true, capture: true }
-          );
+          document.addEventListener("pointercancel", function(event) {
+            if (!mobilePointerDragActive || event.pointerId !== mobilePointerId) return;
+            mobilePointerDragActive = false;
+            mobilePointerId = null;
+            mobilePointerTargetId = null;
+            draggedId = null;
+            card.classList.remove("dragging", "mobile-touch-dragging", "mobile-touch-drop-target");
+          }, { capture: true });
 
           /* DRAG END */
 
@@ -15498,6 +15414,7 @@ html.dark-mode nav.category-nav .category-link.active::after {
     letter-spacing: .1px !important;
     cursor: grab !important;
     touch-action: none !important;
+    pointer-events: auto !important;
     -webkit-user-select: none !important;
     user-select: none !important;
     -webkit-touch-callout: none !important;
