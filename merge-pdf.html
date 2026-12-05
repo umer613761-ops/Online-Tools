@@ -7733,6 +7733,145 @@ document.addEventListener('DOMContentLoaded', function () {
           );
 
 
+          /* MOBILE TOUCH REORDER
+             Native HTML drag-and-drop is not supported reliably on touch devices.
+             A short hold starts a drag; moving over another card changes its position. */
+          let mobileTouchStartX = 0;
+          let mobileTouchStartY = 0;
+          let mobileTouchDragActive = false;
+          let mobileTouchDragTimer = null;
+
+          card.addEventListener(
+            "touchstart",
+            function(event) {
+              if (
+                !window.matchMedia("(max-width: 767px)").matches ||
+                !event.touches ||
+                event.touches.length !== 1 ||
+                (event.target && event.target.closest("button"))
+              ) {
+                return;
+              }
+
+              const touch = event.touches[0];
+              mobileTouchStartX = touch.clientX;
+              mobileTouchStartY = touch.clientY;
+              mobileTouchDragActive = false;
+
+              clearTimeout(mobileTouchDragTimer);
+              mobileTouchDragTimer = setTimeout(function() {
+                mobileTouchDragActive = true;
+                draggedId = item.id;
+                card.classList.add("dragging");
+                card.classList.add("mobile-touch-dragging");
+              }, 180);
+            },
+            { passive: true }
+          );
+
+          card.addEventListener(
+            "touchmove",
+            function(event) {
+              if (!event.touches || event.touches.length !== 1) {
+                clearTimeout(mobileTouchDragTimer);
+                return;
+              }
+
+              const touch = event.touches[0];
+              const dx = touch.clientX - mobileTouchStartX;
+              const dy = touch.clientY - mobileTouchStartY;
+
+              if (!mobileTouchDragActive && Math.hypot(dx, dy) > 9) {
+                clearTimeout(mobileTouchDragTimer);
+                return;
+              }
+
+              if (!mobileTouchDragActive) {
+                return;
+              }
+
+              event.preventDefault();
+
+              const target = document.elementFromPoint(
+                touch.clientX,
+                touch.clientY
+              );
+              const targetCard = target && target.closest
+                ? target.closest("#pdfGrid .pdf-card")
+                : null;
+
+              pdfGrid.querySelectorAll(".pdf-card").forEach(function(otherCard) {
+                otherCard.classList.toggle(
+                  "mobile-touch-drop-target",
+                  otherCard === targetCard && otherCard !== card
+                );
+              });
+            },
+            { passive: false }
+          );
+
+          card.addEventListener(
+            "touchend",
+            function(event) {
+              clearTimeout(mobileTouchDragTimer);
+
+              if (!mobileTouchDragActive) {
+                return;
+              }
+
+              event.preventDefault();
+              event.stopPropagation();
+
+              const touch = event.changedTouches && event.changedTouches[0];
+              const target = touch
+                ? document.elementFromPoint(touch.clientX, touch.clientY)
+                : null;
+              const targetCard = target && target.closest
+                ? target.closest("#pdfGrid .pdf-card")
+                : null;
+              const targetId = targetCard ? targetCard.dataset.id : null;
+
+              if (targetId && targetId !== item.id) {
+                const fromIndex = pdfFiles.findIndex(function(pdf) {
+                  return pdf.id === item.id;
+                });
+                const toIndex = pdfFiles.findIndex(function(pdf) {
+                  return pdf.id === targetId;
+                });
+
+                if (fromIndex !== -1 && toIndex !== -1) {
+                  const movedFile = pdfFiles.splice(fromIndex, 1)[0];
+                  pdfFiles.splice(toIndex, 0, movedFile);
+                }
+              }
+
+              mobileTouchDragActive = false;
+              draggedId = null;
+              suppressUploadClick = true;
+
+              setTimeout(function() {
+                suppressUploadClick = false;
+              }, 100);
+
+              renderPDFs();
+            },
+            { passive: false }
+          );
+
+          card.addEventListener(
+            "touchcancel",
+            function() {
+              clearTimeout(mobileTouchDragTimer);
+              mobileTouchDragActive = false;
+              draggedId = null;
+              card.classList.remove("dragging", "mobile-touch-dragging");
+              pdfGrid.querySelectorAll(".mobile-touch-drop-target").forEach(function(el) {
+                el.classList.remove("mobile-touch-drop-target");
+              });
+            },
+            { passive: true }
+          );
+
           /* DRAG END */
 
           card.addEventListener(
@@ -7913,10 +8052,30 @@ document.addEventListener('DOMContentLoaded', function () {
           let zoomPreviewOpening = false;
 
           const openThisPDFPreview = function(event) {
-            if (
-              !window.matchMedia("(max-width: 767px)").matches ||
-              zoomPreviewOpening
-            ) {
+            if (zoomPreviewOpening) {
+              return;
+            }
+
+            /* Desktop: the centre zoom button must open the PDF zoom modal too.
+               Mobile keeps its existing pointer/click handling below. */
+            if (window.matchMedia("(min-width: 768px)").matches) {
+              if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+
+              zoomPreviewOpening = true;
+
+              Promise.resolve(
+                openPDFZoom(item.file)
+              ).finally(function() {
+                zoomPreviewOpening = false;
+              });
+
+              return;
+            }
+
+            if (!window.matchMedia("(max-width: 767px)").matches) {
               return;
             }
 
@@ -13057,7 +13216,27 @@ html.dark-mode nav.category-nav .category-link.active::after {
 }
 </style>
 
-</body>
+
+<style id="wrenchoo-merge-mobile-touch-reorder-20261205">
+@media screen and (max-width: 767px) {
+  #uploadArea.has-files #pdfGrid .pdf-card {
+    touch-action: pan-y;
+  }
+
+  #uploadArea.has-files #pdfGrid .pdf-card.mobile-touch-dragging {
+    opacity: .55 !important;
+    transform: scale(.97) !important;
+    z-index: 5;
+  }
+
+  #uploadArea.has-files #pdfGrid .pdf-card.mobile-touch-drop-target {
+    outline: 2px dashed #6b9bd0 !important;
+    outline-offset: 3px !important;
+    border-radius: 10px !important;
+  }
+}
+</style>
+\n</body>
 </html>
 <style>
 
