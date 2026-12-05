@@ -6709,6 +6709,7 @@ html.dark-mode .wr-report-issue a:hover{color:#ffb4b4;background:rgba(153,27,27,
 }
 </style>
 
+<style>@media screen and (max-width: 767px) { .merge-stray-newline { display: none !important; } }</style>
 </head>
 <body>
 <div id="wrenchoo-mobile-app-header">
@@ -7740,6 +7741,7 @@ document.addEventListener('DOMContentLoaded', function () {
           let mobileTouchStartY = 0;
           let mobileTouchDragActive = false;
           let mobileTouchDragTimer = null;
+          let mobileTouchTargetId = null;
 
           card.addEventListener(
             "touchstart",
@@ -7762,8 +7764,11 @@ document.addEventListener('DOMContentLoaded', function () {
               mobileTouchDragTimer = setTimeout(function() {
                 mobileTouchDragActive = true;
                 draggedId = item.id;
+                mobileTouchTargetId = null;
                 card.classList.add("dragging");
                 card.classList.add("mobile-touch-dragging");
+                /* Let hit-testing see the card underneath the dragged preview. */
+                card.style.pointerEvents = "none";
               }, 180);
             },
             { passive: true }
@@ -7800,10 +7805,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 ? target.closest("#pdfGrid .pdf-card")
                 : null;
 
+              mobileTouchTargetId =
+                targetCard && targetCard !== card
+                  ? targetCard.dataset.id
+                  : null;
+
               pdfGrid.querySelectorAll(".pdf-card").forEach(function(otherCard) {
                 otherCard.classList.toggle(
                   "mobile-touch-drop-target",
-                  otherCard === targetCard && otherCard !== card
+                  otherCard.dataset.id === mobileTouchTargetId
                 );
               });
             },
@@ -7829,7 +7839,13 @@ document.addEventListener('DOMContentLoaded', function () {
               const targetCard = target && target.closest
                 ? target.closest("#pdfGrid .pdf-card")
                 : null;
-              const targetId = targetCard ? targetCard.dataset.id : null;
+              const targetId =
+                targetCard && targetCard !== card
+                  ? targetCard.dataset.id
+                  : mobileTouchTargetId;
+
+              /* Restore hit-testing before rebuilding the preview cards. */
+              card.style.pointerEvents = "";
 
               if (targetId && targetId !== item.id) {
                 const fromIndex = pdfFiles.findIndex(function(pdf) {
@@ -7846,6 +7862,7 @@ document.addEventListener('DOMContentLoaded', function () {
               }
 
               mobileTouchDragActive = false;
+              mobileTouchTargetId = null;
               draggedId = null;
               suppressUploadClick = true;
 
@@ -7863,7 +7880,9 @@ document.addEventListener('DOMContentLoaded', function () {
             function() {
               clearTimeout(mobileTouchDragTimer);
               mobileTouchDragActive = false;
+              mobileTouchTargetId = null;
               draggedId = null;
+              card.style.pointerEvents = "";
               card.classList.remove("dragging", "mobile-touch-dragging");
               pdfGrid.querySelectorAll(".mobile-touch-drop-target").forEach(function(el) {
                 el.classList.remove("mobile-touch-drop-target");
@@ -13236,7 +13255,7 @@ html.dark-mode nav.category-nav .category-link.active::after {
   }
 }
 </style>
-\n</body>
+<span class="merge-stray-newline">\n</span></body>
 </html>
 <style>
 
