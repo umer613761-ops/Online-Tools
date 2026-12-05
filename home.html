@@ -5398,6 +5398,190 @@ html:not(.light-mode) .home-category-card.home-category-image {
 }
 </style>
 
+
+<style id="wrenchoo-home-mobile-kicker-and-category-light-fix">
+@media screen and (max-width: 767px) {
+  /* Reduce the hero kicker heading and description on mobile only. */
+  .hero h1::before {
+    content: "Less clicking.\A More getting things done." !important;
+    display: block !important;
+    /* Preserve exactly two lines while keeping the longer second line
+       fully inside narrow mobile viewports. */
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: normal !important;
+    font-size: clamp(20px, 5.3vw, 27px) !important;
+    letter-spacing: -0.9px !important;
+    line-height: 1.16 !important;
+    text-align: center !important;
+  }
+  .hero p::before {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Mobile light mode: keep Explore Tool Categories cards light.
+     The mobile theme uses .dark-mode only for dark mode, so its absence means light mode. */
+  html:not(.dark-mode) .home-category-card,
+  html:not(.dark-mode) .home-category-card:hover {
+    background: linear-gradient(135deg, #ffffff 0%, #fbfdff 100%) !important;
+    background-color: #ffffff !important;
+    background-image: linear-gradient(135deg, #ffffff 0%, #fbfdff 100%) !important;
+    border-color: #dce6f0 !important;
+    color: #24344d !important;
+    box-shadow: 0 7px 20px rgba(35, 65, 95, 0.10),
+                0 1px 3px rgba(35, 65, 95, 0.06) !important;
+  }
+  html:not(.dark-mode) .home-category-card::after {
+    background: #dcefe6 !important;
+  }
+  html:not(.dark-mode) .home-category-card h3 {
+    color: #182b49 !important;
+  }
+  html:not(.dark-mode) .home-category-card p {
+    color: #63748a !important;
+  }
+  html:not(.dark-mode) .home-category-icon {
+    background: #edf4fb !important;
+    color: #218739 !important;
+  }
+  html:not(.dark-mode) .home-category-card:nth-child(2) .home-category-icon {
+    background: #f1edfb !important;
+    color: #6652a8 !important;
+  }
+  html:not(.dark-mode) .home-category-card:nth-child(3) .home-category-icon {
+    background: #eaf7f3 !important;
+    color: #287d68 !important;
+  }
+  html:not(.dark-mode) .home-category-link,
+  html:not(.dark-mode) .home-category-card:nth-child(2) .home-category-link,
+  html:not(.dark-mode) .home-category-card:nth-child(3) .home-category-link {
+    background: #ffffff !important;
+    border-color: #d7e3ee !important;
+    color: #218739 !important;
+  }
+}
+</style>
+
+<style id="wrenchoo-mobile-kicker-theme-colors-final">
+/* Match the desktop kicker heading colors on mobile: dark/green in light mode,
+   light/green in dark mode. Keep the two-line mobile layout. */
+@media screen and (max-width: 767px) {
+  .hero h1 {
+    font-size: 0 !important;
+    color: #111111 !important;
+    text-align: center !important;
+  }
+  .hero h1::before,
+  .hero h1::after {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: clamp(20px, 5.3vw, 27px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.9px !important;
+    line-height: 1.16 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+  .hero h1::before {
+    content: "Less clicking." !important;
+    color: #111111 !important;
+  }
+  .hero h1::after {
+    content: "More getting things done." !important;
+    color: #218739 !important;
+  }
+  .hero h1 span { display: none !important; }
+  html.dark-mode .hero h1::before { color: #f5f7f6 !important; }
+  html.dark-mode .hero h1::after { color: #218739 !important; }
+}
+</style>
+
+
+<style id="wrenchoo-mobile-hero-spacing-tightened">
+@media screen and (max-width: 767px) {
+  /* Reduce the blank space below the mobile header and around the hero copy. */
+  html body .home-page {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+  html body .home-page > .hero {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 10px !important;
+    padding-bottom: 8px !important;
+  }
+  html body .home-page > .hero h1 {
+    margin-top: 0 !important;
+    margin-bottom: 12px !important;
+  }
+  html body .home-page > .hero p {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  html body .home-page > .home-section {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  html body .home-page > .home-section .home-section-heading {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
+</style>
+
+
+<style id="wrenchoo-mobile-kicker-slightly-larger">
+@media screen and (max-width: 767px) {
+  .hero h1::before,
+  .hero h1::after {
+    font-size: clamp(18px, 4.8vw, 25px) !important;
+  }
+}
+</style>
+
+<style id="wrenchoo-mobile-kicker-heading-size-effective-final">
+@media screen and (max-width: 767px) {
+  /* Explicitly override all earlier mobile kicker sizing rules. */
+  html body .home-page .hero h1::before,
+  html body .home-page .hero h1::after {
+    font-size: clamp(18px, 5vw, 25px) !important;
+    letter-spacing: -1.15px !important;
+    line-height: 1.16 !important;
+  }
+}
+</style>
+
+
+<style id="wrenchoo-mobile-kicker-heading-increased-final">
+@media screen and (max-width: 767px) {
+  html body .home-page .hero h1::before,
+  html body .home-page .hero h1::after {
+    font-size: clamp(20px, 5.2vw, 27px) !important;
+    line-height: 1.14 !important;
+  }
+}
+</style>
+\n
+<style id="wrenchoo-mobile-hero-copy-spacing-separated">
+@media screen and (max-width: 767px) {
+  /* Give the hero headline, description, and category section clearer separation. */
+  html body .home-page > .hero h1 {
+    margin-bottom: 20px !important;
+  }
+  html body .home-page > .home-section {
+    padding-top: 16px !important;
+  }
+  html body .home-page > .home-section .home-section-heading {
+    margin-bottom: 20px !important;
+  }
+}
+</style>
 </body>
 </html><style>
 /* ToolNest stronger blue-purple header direction */
@@ -6213,5 +6397,80 @@ html:not(.light-mode) .home-category-card.home-category-image {
   background-image: none !important;
   border-color: #35635C !important;
   box-shadow: 0 10px 24px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.04) !important;
+}
+</style>
+
+
+<style id="wrenchoo-mobile-kicker-fit-aligned-final">
+@media screen and (max-width: 767px) {
+  .hero {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .hero h1 {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+  .hero h1::before,
+  .hero h1::after {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    font-size: clamp(17px, 4.5vw, 23px) !important;
+    letter-spacing: -1.1px !important;
+    line-height: 1.16 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+}
+</style>
+
+<style id="wrenchoo-mobile-category-card-top-alignment-fix">
+@media screen and (max-width: 767px) {
+  /* Keep category-card content near the top instead of vertically centering it. */
+  .home-page .home-category-card {
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    min-height: 260px !important;
+    padding: 24px 20px 22px !important;
+    box-sizing: border-box !important;
+  }
+  .home-page .home-category-content {
+    width: 70% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  .home-page .home-category-icon {
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+  }
+  .home-page .home-category-card h3 {
+    margin-top: 0 !important;
+  }
+  .home-page .home-category-art {
+    top: 50% !important;
+  }
+}
+@media screen and (max-width: 430px) {
+  .home-page .home-category-card { min-height: 250px !important; }
+  .home-page .home-category-content { width: 74% !important; }
+}
+</style>
+
+<style id="wrenchoo-mobile-explore-categories-heading-17px">
+@media screen and (max-width: 767px) {
+  html body .home-page > .home-section .home-section-heading h2 {
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.3px !important;
+  }
 }
 </style>
