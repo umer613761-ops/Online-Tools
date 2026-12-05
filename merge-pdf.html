@@ -7745,6 +7745,19 @@ document.addEventListener('DOMContentLoaded', function () {
           card.dataset.id =
             item.id;
 
+          /* Dedicated mobile drag handle: only this grip starts reordering.
+             The rest of the card remains available for preview/remove actions. */
+          const mobileDragHandle = document.createElement("button");
+          mobileDragHandle.type = "button";
+          mobileDragHandle.className = "mobile-pdf-drag-handle";
+          mobileDragHandle.setAttribute("aria-label", "Hold and drag to reorder " + item.file.name);
+          mobileDragHandle.setAttribute("title", "Hold and drag to reorder");
+          mobileDragHandle.innerHTML = '<span aria-hidden="true">⠿</span><span class="mobile-pdf-drag-label">Drag to reorder</span>';
+          mobileDragHandle.addEventListener("click", function(event) {
+            event.preventDefault();
+            event.stopPropagation();
+          });
+          card.appendChild(mobileDragHandle);
 
           card.draggable =
             true;
@@ -7791,7 +7804,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 !window.matchMedia("(max-width: 767px)").matches ||
                 !event.touches ||
                 event.touches.length !== 1 ||
-                (event.target && event.target.closest("button"))
+                (event.target && event.target.closest("button") &&
+                 !event.target.closest(".mobile-pdf-drag-handle"))
               ) {
                 return;
               }
@@ -15456,5 +15470,55 @@ html.dark-mode nav.category-nav .category-link.active::after {
     max-width: 486px !important;
     box-sizing: border-box !important;
   }
+}
+</style>
+
+<style id="merge-mobile-drag-handle-redesign">
+@media screen and (max-width: 767px) {
+  html body #uploadArea.has-files #pdfGrid > .pdf-card {
+    touch-action: pan-y !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    position: relative !important;
+  }
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .mobile-pdf-drag-handle {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-height: 34px !important;
+    margin: 0 0 8px !important;
+    padding: 5px 8px !important;
+    border: 1px solid rgba(145, 158, 174, .38) !important;
+    border-radius: 9px !important;
+    background: rgba(120, 133, 150, .13) !important;
+    color: inherit !important;
+    font: 600 11px/1.2 Arial, sans-serif !important;
+    letter-spacing: .1px !important;
+    cursor: grab !important;
+    touch-action: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  html body #uploadArea.has-files #pdfGrid > .pdf-card > .mobile-pdf-drag-handle span:first-child {
+    font-size: 19px !important;
+    line-height: 12px !important;
+    letter-spacing: -3px !important;
+  }
+  html body #uploadArea.has-files #pdfGrid > .pdf-card.mobile-touch-dragging {
+    opacity: .58 !important;
+    transform: scale(.97) !important;
+  }
+  html body #uploadArea.has-files #pdfGrid > .pdf-card.mobile-touch-drop-target {
+    outline: 2px solid #218739 !important;
+    outline-offset: 3px !important;
+    border-radius: 12px !important;
+    background: rgba(33, 135, 57, .10) !important;
+  }
+}
+@media screen and (min-width: 768px) {
+  .mobile-pdf-drag-handle { display: none !important; }
 }
 </style>
