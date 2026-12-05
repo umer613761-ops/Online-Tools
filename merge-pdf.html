@@ -7395,6 +7395,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let suppressUploadClick = false;
 
+    /* Mobile preview swapping uses tap-to-select, then tap-to-swap. */
+    let mobileSwapSelectedId = null;
+    let mobileSwapHint = null;
+
 
     /* ========================================
        SORT FILES
@@ -7691,6 +7695,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
       pdfGrid.innerHTML = "";
 
+      if (mobileSwapSelectedId && !pdfFiles.some(function(pdf) { return pdf.id === mobileSwapSelectedId; })) {
+        mobileSwapSelectedId = null;
+      }
+
+      if (!mobileSwapHint) {
+        mobileSwapHint = document.createElement("div");
+        mobileSwapHint.className = "merge-mobile-swap-hint";
+        mobileSwapHint.setAttribute("aria-live", "polite");
+        mobileSwapHint.textContent = "Tap a file, then tap another to swap their positions";
+        pdfGrid.parentNode.insertBefore(mobileSwapHint, pdfGrid);
+      }
+      mobileSwapHint.classList.toggle("is-active", pdfFiles.length > 1 && window.matchMedia("(max-width: 767px)").matches);
+      mobileSwapHint.textContent = mobileSwapSelectedId
+        ? "File selected — tap another file to swap, or tap it again to cancel"
+        : "Tap a file, then tap another to swap their positions";
 
       pdfFiles.forEach(
         function(item) {
@@ -7708,9 +7727,10 @@ document.addEventListener('DOMContentLoaded', function () {
           card.dataset.id =
             item.id;
 
+          card.classList.toggle("mobile-swap-selected", mobileSwapSelectedId === item.id);
 
           card.draggable =
-            true;
+            window.matchMedia("(min-width: 768px)").matches;
 
 
           /* DRAG START */
@@ -7734,162 +7754,44 @@ document.addEventListener('DOMContentLoaded', function () {
           );
 
 
-          /* MOBILE TOUCH REORDER
-             Native HTML drag-and-drop is not supported reliably on touch devices.
-             A short hold starts a drag; moving over another card changes its position. */
-          let mobileTouchStartX = 0;
-          let mobileTouchStartY = 0;
-          let mobileTouchDragActive = false;
-          let mobileTouchDragTimer = null;
-          let mobileTouchTargetId = null;
+          /* MOBILE TAP-TO-SELECT, THEN TAP-TO-SWAP
+             Avoids unreliable touch drag-and-drop behavior on phones. */
+          card.addEventListener("click", function(event) {
+            if (!window.matchMedia("(max-width: 767px)").matches) return;
+            if (event.target && event.target.closest("button")) return;
+            if (suppressUploadClick) return;
 
-          card.addEventListener(
-            "touchstart",
-            function(event) {
-              if (
-                !window.matchMedia("(max-width: 767px)").matches ||
-                !event.touches ||
-                event.touches.length !== 1 ||
-                (event.target && event.target.closest("button"))
-              ) {
-                return;
-              }
+            event.preventDefault();
+            event.stopPropagation();
 
-              const touch = event.touches[0];
-              mobileTouchStartX = touch.clientX;
-              mobileTouchStartY = touch.clientY;
-              mobileTouchDragActive = false;
-
-              clearTimeout(mobileTouchDragTimer);
-              mobileTouchDragTimer = setTimeout(function() {
-                mobileTouchDragActive = true;
-                draggedId = item.id;
-                mobileTouchTargetId = null;
-                card.classList.add("dragging");
-                card.classList.add("mobile-touch-dragging");
-                /* Let hit-testing see the card underneath the dragged preview. */
-                card.style.pointerEvents = "none";
-              }, 180);
-            },
-            { passive: true }
-          );
-
-          card.addEventListener(
-            "touchmove",
-            function(event) {
-              if (!event.touches || event.touches.length !== 1) {
-                clearTimeout(mobileTouchDragTimer);
-                return;
-              }
-
-              const touch = event.touches[0];
-              const dx = touch.clientX - mobileTouchStartX;
-              const dy = touch.clientY - mobileTouchStartY;
-
-              if (!mobileTouchDragActive && Math.hypot(dx, dy) > 9) {
-                clearTimeout(mobileTouchDragTimer);
-                return;
-              }
-
-              if (!mobileTouchDragActive) {
-                return;
-              }
-
-              event.preventDefault();
-
-              const target = document.elementFromPoint(
-                touch.clientX,
-                touch.clientY
-              );
-              const targetCard = target && target.closest
-                ? target.closest("#pdfGrid .pdf-card")
-                : null;
-
-              mobileTouchTargetId =
-                targetCard && targetCard !== card
-                  ? targetCard.dataset.id
-                  : null;
-
-              pdfGrid.querySelectorAll(".pdf-card").forEach(function(otherCard) {
-                otherCard.classList.toggle(
-                  "mobile-touch-drop-target",
-                  otherCard.dataset.id === mobileTouchTargetId
-                );
-              });
-            },
-            { passive: false }
-          );
-
-          card.addEventListener(
-            "touchend",
-            function(event) {
-              clearTimeout(mobileTouchDragTimer);
-
-              if (!mobileTouchDragActive) {
-                return;
-              }
-
-              event.preventDefault();
-              event.stopPropagation();
-
-              const touch = event.changedTouches && event.changedTouches[0];
-              const target = touch
-                ? document.elementFromPoint(touch.clientX, touch.clientY)
-                : null;
-              const targetCard = target && target.closest
-                ? target.closest("#pdfGrid .pdf-card")
-                : null;
-              const targetId =
-                targetCard && targetCard !== card
-                  ? targetCard.dataset.id
-                  : mobileTouchTargetId;
-
-              /* Restore hit-testing before rebuilding the preview cards. */
-              card.style.pointerEvents = "";
-
-              if (targetId && targetId !== item.id) {
-                const fromIndex = pdfFiles.findIndex(function(pdf) {
-                  return pdf.id === item.id;
-                });
-                const toIndex = pdfFiles.findIndex(function(pdf) {
-                  return pdf.id === targetId;
-                });
-
-                if (fromIndex !== -1 && toIndex !== -1) {
-                  const movedFile = pdfFiles.splice(fromIndex, 1)[0];
-                  pdfFiles.splice(toIndex, 0, movedFile);
-                }
-              }
-
-              mobileTouchDragActive = false;
-              mobileTouchTargetId = null;
-              draggedId = null;
-              suppressUploadClick = true;
-
-              setTimeout(function() {
-                suppressUploadClick = false;
-              }, 100);
-
+            if (!mobileSwapSelectedId) {
+              mobileSwapSelectedId = item.id;
               renderPDFs();
-            },
-            { passive: false }
-          );
+              return;
+            }
 
-          card.addEventListener(
-            "touchcancel",
-            function() {
-              clearTimeout(mobileTouchDragTimer);
-              mobileTouchDragActive = false;
-              mobileTouchTargetId = null;
-              draggedId = null;
-              card.style.pointerEvents = "";
-              card.classList.remove("dragging", "mobile-touch-dragging");
-              pdfGrid.querySelectorAll(".mobile-touch-drop-target").forEach(function(el) {
-                el.classList.remove("mobile-touch-drop-target");
-              });
-            },
-            { passive: true }
-          );
+            if (mobileSwapSelectedId === item.id) {
+              mobileSwapSelectedId = null;
+              renderPDFs();
+              return;
+            }
+
+            const firstIndex = pdfFiles.findIndex(function(pdf) {
+              return pdf.id === mobileSwapSelectedId;
+            });
+            const secondIndex = pdfFiles.findIndex(function(pdf) {
+              return pdf.id === item.id;
+            });
+
+            if (firstIndex !== -1 && secondIndex !== -1) {
+              const temp = pdfFiles[firstIndex];
+              pdfFiles[firstIndex] = pdfFiles[secondIndex];
+              pdfFiles[secondIndex] = temp;
+            }
+
+            mobileSwapSelectedId = null;
+            renderPDFs();
+          });
 
           /* DRAG END */
 
@@ -15405,3 +15307,50 @@ html.dark-mode nav.category-nav .category-link.active::after {
   }
 }
 </style>
+
+<style id="merge-mobile-tap-to-swap-20261205">
+@media screen and (max-width: 767px) {
+  #uploadArea.has-files .merge-mobile-swap-hint {
+    display: block !important;
+    margin: 0 auto 10px !important;
+    padding: 8px 10px !important;
+    text-align: center !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    color: var(--text-secondary, #7b8490) !important;
+    border: 1px solid rgba(125, 135, 148, .28) !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
+  }
+  #uploadArea.has-files #pdfGrid > .pdf-card {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  #uploadArea.has-files #pdfGrid > .pdf-card.mobile-swap-selected {
+    outline: 3px solid #3985e8 !important;
+    outline-offset: 2px !important;
+    border-radius: 12px !important;
+    transform: scale(.985) !important;
+    box-shadow: 0 0 0 4px rgba(57, 133, 232, .13) !important;
+  }
+  #uploadArea.has-files #pdfGrid > .pdf-card.mobile-swap-selected::after {
+    content: "SELECTED" !important;
+    display: block !important;
+    margin: 5px auto 0 !important;
+    width: fit-content !important;
+    padding: 3px 8px !important;
+    border-radius: 20px !important;
+    background: #3985e8 !important;
+    color: #fff !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: .05em !important;
+  }
+}
+@media screen and (min-width: 768px) {
+  .merge-mobile-swap-hint { display: none !important; }
+}
+</style>
+
