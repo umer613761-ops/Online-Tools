@@ -6312,7 +6312,7 @@ html.dark-mode .wr-faq {
 
   <section class="about-section">
     <p>I created Wrenchoo with a simple idea: everyday online tasks shouldn't have to be complicated.</p>
-    <p>Sometimes you just need to merge a couple of PDFs, count the words in a document, compress an image, or calculate a percentage. You shouldn't have to install software or work through a complicated website just to do something that takes a few seconds.</p>
+    <p>Sometimes you just need to merge or split a PDF, add page numbers, compress an image, or resize a picture. You shouldn't have to install software or work through a complicated website just to get a simple task done.</p>
     <p>Wrenchoo is my attempt to make those tasks easier.</p>
   </section>
 
@@ -6325,9 +6325,9 @@ html.dark-mode .wr-faq {
   <section class="about-section">
     <h2>What You'll Find Here</h2>
     <ul>
-      <li><strong>PDFs</strong> — Merge, split, convert, and work with PDF files.</li>
-      <li><strong>Text</strong> — Count, clean, sort, and transform text.</li>
-      <li><strong>Images</strong> — Compress and convert images.</li>
+      <li><strong>PDF Tools</strong> — Merge, split, convert, organize, and edit PDF files.</li>
+      
+      <li><strong>Image Tools</strong> — Compress, resize, crop, convert, and enhance images.</li>
     </ul>
     <p>I'm continuing to add tools that can make common digital tasks a little easier.</p>
   </section>
@@ -6998,12 +6998,16 @@ document.addEventListener('DOMContentLoaded', function () {
     document.body.classList.toggle('dark-mode', dark);
     try { localStorage.setItem('wrenchoo-theme', dark ? 'dark' : 'light'); } catch (e) {}
   });
-  try {
-    if (localStorage.getItem('wrenchoo-theme') === 'dark') {
-      document.documentElement.classList.add('dark-mode');
-      document.body.classList.add('dark-mode');
-    }
-  } catch (e) {}
+  // This separate preference belongs to the mobile header only.
+  // Do not let it override the shared desktop theme preference.
+  if (window.matchMedia('(max-width: 767px)').matches) {
+    try {
+      if (localStorage.getItem('wrenchoo-theme') === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+        document.body.classList.add('dark-mode');
+      }
+    } catch (e) {}
+  }
 });
 </script>
 </body>
