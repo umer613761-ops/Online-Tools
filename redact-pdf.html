@@ -6883,6 +6883,12 @@ html.dark-mode main .tool-description {
       await libs(); pdfBytes=await file.arrayBuffer(); pdfDoc=await pdfjsLib.getDocument({data:new Uint8Array(pdfBytes)}).promise;
       pageStates=Array.from({length:pdfDoc.numPages},()=>({page:null,marks:[]})); currentPage=0; history=[]; updateUndo();
       preview.innerHTML=''; area.classList.add('has-pages'); help.hidden=true; actions.hidden=true; toggle.hidden=false;
+      /* Desktop has no separate mobile mode toolbar, so enable the redaction
+         overlay immediately after a PDF is loaded. Mobile keeps its own controls. */
+      if (window.matchMedia('(min-width: 701px)').matches) {
+        area.classList.remove('wr-redact-mode-move');
+        area.classList.add('wr-redact-mode-redact');
+      }
       await showPage(0);
       help.hidden=false; actions.hidden=false; updatePager();
     }catch(e){console.error(e); reset(); alert('Unable to open this PDF. Please try another file.');}
@@ -12546,6 +12552,24 @@ html.dark-mode nav.category-nav .category-link.active::after {
 @media screen and (min-width: 1024px) {
   body.wr-desktop-file-active #wrenchoo-feedback-card.wr-feedback-card {
     display: none !important;
+  }
+}
+</style>
+
+ 
+<style id="wrenchoo-redact-desktop-drawing-mode-fix">
+/* Desktop only: the page overlay must receive pointer input for drag-to-redact. */
+@media screen and (min-width:701px) {
+  html body #redactUploadArea.has-pages.wr-redact-mode-redact .wr-redact-overlay {
+    pointer-events:auto !important;
+    cursor:crosshair !important;
+    touch-action:none !important;
+  }
+  html body #redactUploadArea.has-pages.wr-redact-mode-move .wr-redact-overlay {
+    pointer-events:none !important;
+  }
+  html body #redactUploadArea.has-pages.wr-redact-mode-redact .wr-redact-page {
+    cursor:crosshair !important;
   }
 }
 </style>
