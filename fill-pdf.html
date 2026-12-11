@@ -5258,6 +5258,31 @@ html.dark-mode body .top-header { background: transparent !important; }
   }
 }
 </style>
+
+<style id="fill-pdf-hide-upload-after-selection">
+/* Fill PDF: the upload prompt must disappear once a document is loaded.
+   The Cancel action restores it through the existing reset() routine. */
+#fillPdfUploadArea.has-file #fillPdfPlaceholder,
+#fillPdfUploadArea.has-file #fillPdfUploadButton {
+  display: none !important;
+}
+#fillPdfUploadArea.has-file #fillPdfWorkspace {
+  display: block;
+}
+#fillPdfPlaceholder[hidden],
+#fillPdfWorkspace[hidden] {
+  display: none !important;
+}
+</style>
+
+<style id="fill-pdf-more-signature-options">
+#fillPdfSignatureOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height: min(52vh,460px);overflow-y:auto;padding:3px 5px 8px;}
+#fillPdfSignatureOptions .fill-pdf-signature-option{min-width:0;min-height:78px;}
+@media(max-width:700px){#fillPdfSignatureOptions{grid-template-columns:repeat(2,minmax(0,1fr));max-height:48vh;gap:8px;}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Bad+Script&family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Indie+Flower&family=Kaushan+Script&family=Kalam:wght@300;400;700&family=Marck+Script&family=Pacifico&family=Permanent+Marker&family=Rock+Salt&family=Sacramento&family=Satisfy&family=Shadows+Into+Light&display=swap" rel="stylesheet">
 </head>
 <body>
 <div id="wrenchoo-mobile-app-header">
@@ -5334,9 +5359,16 @@ html.dark-mode body .top-header { background: transparent !important; }
 <div class="fill-pdf-workspace" hidden="" id="fillPdfWorkspace">
 <div class="fill-pdf-notice" id="fillPdfNotice">Fill the highlighted fields. Required fields are marked <strong>*</strong>.</div>
 <div aria-live="polite" class="fill-pdf-preview" id="fillPdfPreview"></div>
+<div class="fill-pdf-picture-action">
+<button class="fill-pdf-stamp" id="fillPdfAddStamp" type="button">Add Image</button>
+<input id="fillPdfStampInput" type="file" accept="image/png,image/jpeg" hidden>
+</div>
 <div class="fill-pdf-actions" id="fillPdfActions">
 <button class="fill-pdf-download" id="fillPdfDownload" type="button">Download</button>
 <button class="fill-pdf-cancel" id="fillPdfCancel" type="button">Cancel</button>
+</div>
+<div class="fill-pdf-stamp-tools" id="fillPdfStampTools" hidden>
+<button id="fillPdfRemoveStamp" type="button">Remove Picture</button>
 </div>
 <div class="fill-pdf-status" id="fillPdfStatus" role="status"></div>
 </div>
@@ -5409,8 +5441,37 @@ html.dark-mode #fillPdfUploadArea.has-file { background-image:none !important; b
 .fill-pdf-radio{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:rgba(255,255,255,.88);border:1px solid #218739;border-radius:50%;cursor:pointer;}
 .fill-pdf-radio input{width:16px;height:16px;accent-color:#218739;cursor:pointer;}
 .fill-pdf-signature-button{width:100%;height:100%;border:1px dashed #218739;border-radius:5px;background:rgba(236,253,245,.94);color:#218739;font:700 12px Arial,Helvetica,sans-serif;cursor:pointer;}
-.fill-pdf-signature-button.signed{background:rgba(255,255,255,.94);border-style:solid;overflow:hidden;}
-.fill-pdf-signature-button img{display:block;width:100%;height:100%;object-fit:contain;}
+.fill-pdf-signature-button.signed{background:#151515;border-style:solid;overflow:visible;position:relative;}
+.fill-pdf-signature-art{position:absolute;left:4%;top:8%;height:84%;width:42%;z-index:5;box-sizing:border-box;touch-action:none;overflow:visible;}
+.fill-pdf-signature-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center;padding:0;pointer-events:none;user-select:none;-webkit-user-drag:none;}
+.fill-pdf-field:has(.fill-pdf-signature-button){overflow:visible!important;}
+/* Four-corner resize handles for placed signatures and pictures. */
+.fill-pdf-resize-handle{position:absolute;z-index:40;width:12px;height:12px;background:#218739;border:2px solid #fff;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.35);box-sizing:border-box;touch-action:none;}
+.fill-pdf-resize-handle.nw{left:-6px;top:-6px;cursor:nwse-resize;}
+.fill-pdf-resize-handle.ne{right:-6px;top:-6px;cursor:nesw-resize;}
+.fill-pdf-resize-handle.sw{left:-6px;bottom:-6px;cursor:nesw-resize;}
+.fill-pdf-resize-handle.se{right:-6px;bottom:-6px;cursor:nwse-resize;}
+.fill-pdf-signature-button{position:relative;}
+.fill-pdf-stamp-frame{position:absolute;z-index:30;box-sizing:border-box;touch-action:none;cursor:move;}
+.fill-pdf-stamp-frame img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none;}
+.fill-pdf-stamp-frame.active{outline:1px dashed rgba(33,135,57,.8);}
+.fill-pdf-signature-button>.fill-pdf-signature-art{overflow:visible;}
+.fill-pdf-stamp{min-width:140px;padding:11px 18px;border:0;border-radius:8px;background:#218739;color:#fff;font-weight:700;cursor:pointer;}
+.fill-pdf-picture-action{display:flex;justify-content:center;align-items:center;width:100%;margin:18px auto 0;}
+.fill-pdf-picture-action .fill-pdf-stamp{min-width:180px;min-height:48px;padding:12px 24px;border:1px solid #cbd5e1;border-radius:12px;background:#f1f3f5;color:#263445;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 2px 5px rgba(15,23,42,.08);transition:background .15s ease,border-color .15s ease;}
+.fill-pdf-picture-action .fill-pdf-stamp:hover{background:#e5e9ee;border-color:#aeb8c5;}
+@media(max-width:700px){.fill-pdf-picture-action{margin:14px auto 0}.fill-pdf-picture-action .fill-pdf-stamp{width:100%;max-width:320px;min-height:46px}}
+
+.fill-pdf-stamp-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px auto 0;padding:10px 14px;width:max-content;max-width:100%;background:#fff;border:1px solid #d4dbe3;border-radius:9px;color:#243244;font:600 12px Arial,sans-serif;box-sizing:border-box;}
+.fill-pdf-stamp-tools[hidden]{display:none!important;}
+.fill-pdf-stamp-tools input{width:180px;max-width:40vw;accent-color:#218739;}
+.fill-pdf-stamp-tools output{min-width:38px;text-align:right;font-variant-numeric:tabular-nums;}
+.fill-pdf-stamp-tools button{border:1px solid #cbd5df;background:#f7f8fa;color:#334155;border-radius:6px;padding:6px 9px;cursor:pointer;}
+.fill-pdf-stamp-image{position:absolute;z-index:30;display:block;max-width:none;max-height:none;object-fit:contain;cursor:move;touch-action:none;user-select:none;-webkit-user-drag:none;box-sizing:border-box;border:1px dashed rgba(33,135,57,.65);}
+.fill-pdf-stamp-image.active{outline:2px solid rgba(33,135,57,.75);}
+html.dark-mode .fill-pdf-stamp-tools{background:#fff;color:#243244;}
+html.dark-mode .fill-pdf-picture-action .fill-pdf-stamp{background:#303640!important;color:#f3f4f6!important;border-color:#596273!important;}
+
 .fill-pdf-select{padding-right:22px;cursor:pointer;}
 .fill-pdf-page-label{margin-top:-10px;color:#718096;font:500 11px Arial,Helvetica,sans-serif;}
 .fill-pdf-actions{width:100%;display:flex;justify-content:center;align-items:center;gap:12px;margin-top:18px;}
@@ -5433,6 +5494,23 @@ html.dark-mode .fill-pdf-notice{background:#17212c;border-color:#33465b;color:#b
 html.dark-mode .fill-pdf-control{background:rgba(24,34,46,.96);color:#e2e8f0;border-color:#2dbb8a;}
 html.dark-mode .fill-pdf-checkbox,html.dark-mode .fill-pdf-radio{background:rgba(24,34,46,.96);}
 html.dark-mode .fill-pdf-signature-button{background:rgba(20,55,44,.95);color:#75d8b0;}
+/* Signature fields must remain white in dark mode: the generated
+   signature artwork is dark ink on a transparent background. */
+html.dark-mode .fill-pdf-signature-button,
+html.dark-mode .fill-pdf-signature-button.signed{
+  background:#fff !important;
+  color:#17212b !important;
+  border-color:#cbd5df !important;
+  opacity:1 !important;
+  filter:none !important;
+}
+.fill-pdf-signature-button.signed img{
+  opacity:1 !important;
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  background:transparent !important;
+}
+
 html.dark-mode .fill-pdf-page-label,html.dark-mode .fill-pdf-status{color:#9eacba;}
 html.dark-mode .fill-pdf-cancel{background:#202c3b;border:1px solid #3b4b5f;color:#d6dee8;}
 html.dark-mode .fill-pdf-dialog{background:#121212;}
@@ -5449,16 +5527,35 @@ html.dark-mode .fill-pdf-modal-clear,html.dark-mode .fill-pdf-modal-cancel{backg
   .fill-pdf-control{font-size:12px;padding:1px 4px;}
   .fill-pdf-modal-actions{flex-wrap:wrap;}
 }
+
+/* Typed handwritten signature chooser */
+.fill-pdf-sign-name-label{display:block;margin:8px 0 6px;color:#526273;font:600 12px Arial,Helvetica,sans-serif;}
+.fill-pdf-sign-name{display:block;width:100%;height:44px;padding:0 12px;border:1px solid #ccd5de;border-radius:8px;background:#fff;color:#263548;font:15px Arial,Helvetica,sans-serif;outline:none;}
+.fill-pdf-sign-name:focus{border-color:#218739;box-shadow:0 0 0 3px rgba(33,135,57,.12);}
+.fill-pdf-signature-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px;}
+.fill-pdf-signature-option{min-width:0;min-height:88px;padding:8px 8px 7px;border:1px solid #d6dee7;border-radius:9px;background:#fff;color:#263548;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;}
+.fill-pdf-signature-option[aria-pressed="true"]{border:2px solid #218739;background:#f0faf3;box-shadow:0 0 0 2px rgba(33,135,57,.08);}
+.fill-pdf-signature-sample{display:block;width:100%;overflow:hidden;text-align:center;white-space:nowrap;font-size:26px!important;line-height:1.35;color:#17212b;}
+.fill-pdf-signature-option small{font:600 10px Arial,Helvetica,sans-serif;color:#718096;}
+.fill-pdf-modal-use:disabled{opacity:.45;cursor:not-allowed;}
+html.dark-mode .fill-pdf-sign-name-label{color:#b8c4d2;}
+html.dark-mode .fill-pdf-sign-name,html.dark-mode .fill-pdf-signature-option{background:#1d2935;border-color:#40505f;color:#edf2f7;}
+html.dark-mode .fill-pdf-signature-option[aria-pressed="true"]{background:#18382b;border-color:#4cbd82;}
+html.dark-mode .fill-pdf-signature-sample{color:#f1f5f9;}
+@media(max-width:650px){.fill-pdf-signature-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.fill-pdf-signature-option{min-height:82px;padding:7px 5px;}.fill-pdf-signature-sample{font-size:22px!important;}}
 </style>
 <div aria-hidden="true" class="fill-pdf-modal" id="fillPdfSignatureModal">
 <div class="fill-pdf-dialog">
 <h3>Add Signature</h3>
-<p>Draw your signature below, then place it into the signature field.</p>
-<canvas class="fill-pdf-sign-canvas" id="fillPdfSignatureCanvas"></canvas>
+<p>Type your name and choose a handwritten style to place in the signature field.</p>
+<label class="fill-pdf-sign-name-label" for="fillPdfSignatureName">Your name</label>
+<input class="fill-pdf-sign-name" id="fillPdfSignatureName" type="text" maxlength="60" autocomplete="name" placeholder="Type your full name" />
+<div class="fill-pdf-signature-options" id="fillPdfSignatureOptions" role="group" aria-label="Choose a handwritten signature style"></div>
+<canvas id="fillPdfSignatureCanvas" width="1200" height="260" hidden></canvas>
 <div class="fill-pdf-modal-actions">
-<button class="fill-pdf-modal-clear" id="fillPdfSigClear" type="button">Clear</button>
+<button class="fill-pdf-modal-clear" id="fillPdfSigClear" type="button">Clear name</button>
 <button class="fill-pdf-modal-cancel" id="fillPdfSigCancel" type="button">Cancel</button>
-<button class="fill-pdf-modal-use" id="fillPdfSigUse" type="button">Use Signature</button>
+<button class="fill-pdf-modal-use" id="fillPdfSigUse" type="button" disabled>Use Signature</button>
 </div>
 </div>
 </div>
@@ -5478,12 +5575,19 @@ html.dark-mode .fill-pdf-modal-clear,html.dark-mode .fill-pdf-modal-cancel{backg
   const modal=document.getElementById('fillPdfSignatureModal');
   const sigCanvas=document.getElementById('fillPdfSignatureCanvas');
   const sigClear=document.getElementById('fillPdfSigClear');
+  const sigName=document.getElementById('fillPdfSignatureName');
+  const sigOptions=document.getElementById('fillPdfSignatureOptions');
   const sigCancel=document.getElementById('fillPdfSigCancel');
   const sigUse=document.getElementById('fillPdfSigUse');
+  const addStampButton=document.getElementById('fillPdfAddStamp');
+  const stampInput=document.getElementById('fillPdfStampInput');
+  const stampTools=document.getElementById('fillPdfStampTools');
+  const removeStampButton=document.getElementById('fillPdfRemoveStamp');
   if(!area||!upload||!input||!workspace)return;
 
   let sourceBytes=null, sourceFile=null, pdfDoc=null, fields=[], signatureTarget=null, signatureData=null;
-  let sigCtx=null,sigDrawing=false;
+  let sigCtx=null,selectedSigStyle=0;
+  let pendingStampData=null,stampMime='',stampItems=[],activeStamp=null;
 
   function setStatus(s){status.textContent=s||'';}
   function loadScript(src,name){return new Promise((resolve,reject)=>{if(window[name])return resolve();const s=document.createElement('script');s.src=src;s.async=false;s.onload=()=>window[name]?resolve():reject(new Error(name+' did not initialize.'));s.onerror=()=>reject(new Error('Could not load '+name+'.'));document.head.appendChild(s);});}
@@ -5631,6 +5735,7 @@ html.dark-mode .fill-pdf-modal-clear,html.dark-mode .fill-pdf-modal-cancel{backg
       const wrap=document.createElement('div');wrap.className='fill-pdf-page';wrap.style.aspectRatio=viewport.width+'/'+viewport.height;
       const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);canvas.style.width='100%';canvas.style.height='100%';wrap.appendChild(canvas);
       const overlay=document.createElement('div');overlay.className='fill-pdf-overlay';wrap.appendChild(overlay);
+      overlay.addEventListener('click',e=>{if(!pendingStampData)return;if(e.target.closest('.fill-pdf-signature-button')||e.target.closest('.fill-pdf-stamp-image'))return;placeStampOnPage(e,overlay,page);});
       const ctx=canvas.getContext('2d');await page.render({canvasContext:ctx,viewport}).promise;
       const annotations=await page.getAnnotations({intent:'display'});
       annotations.filter(a=>a.subtype==='Widget'||a.annotationType===20).forEach(a=>{const f=addFieldControl(a,page,viewport,overlay);if(f){fields.push(f);total++;}});
@@ -5648,17 +5753,194 @@ html.dark-mode .fill-pdf-modal-clear,html.dark-mode .fill-pdf-modal-cancel{backg
     notice.innerHTML='Fill the highlighted fields. Existing PDF fields and detected blank form boxes are supported. Signature fields use the <strong>Add Signature</strong> button.';
     setStatus(total+' fillable field'+(total===1?'':'s')+' found.');return true;
   }
-  async function loadFile(file){if(!file)return;try{await libs();setStatus('Loading PDF form...');sourceFile=file;sourceBytes=new Uint8Array(await file.arrayBuffer());pdfDoc=await pdfjsLib.getDocument({data:sourceBytes.slice()}).promise;area.classList.add('has-file');placeholder.hidden=true;workspace.hidden=false;const ok=await render();if(!ok){download.disabled=true;}else download.disabled=false;}catch(e){console.error(e);setStatus(e.message||'Could not load this PDF.');}}
-  function setupSig(){const r=sigCanvas.getBoundingClientRect();const d=window.devicePixelRatio||2;sigCanvas.width=Math.max(1,Math.floor(r.width*d));sigCanvas.height=Math.max(1,Math.floor(r.height*d));sigCtx=sigCanvas.getContext('2d');sigCtx.setTransform(d,0,0,d,0,0);sigCtx.lineWidth=2;sigCtx.lineCap='round';sigCtx.lineJoin='round';sigCtx.strokeStyle='#111';}
-  function sigPos(e){const r=sigCanvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
-  sigCanvas.addEventListener('pointerdown',e=>{if(!sigCtx)return;sigDrawing=true;sigCanvas.setPointerCapture(e.pointerId);const p=sigPos(e);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y);});
-  sigCanvas.addEventListener('pointermove',e=>{if(!sigDrawing)return;const p=sigPos(e);sigCtx.lineTo(p.x,p.y);sigCtx.stroke();});
-  ['pointerup','pointercancel','pointerleave'].forEach(ev=>sigCanvas.addEventListener(ev,()=>sigDrawing=false));
-  function openSignature(){modal.classList.add('active');modal.setAttribute('aria-hidden','false');setTimeout(setupSig,20);}
+  async function loadFile(file){if(!file)return;try{await libs();setStatus('Loading PDF form...');sourceFile=file;sourceBytes=new Uint8Array(await file.arrayBuffer());pdfDoc=await pdfjsLib.getDocument({data:sourceBytes.slice()}).promise;area.classList.add('has-file');placeholder.hidden=true;placeholder.classList.add('is-uploaded');workspace.hidden=false;const ok=await render();if(!ok){download.disabled=true;}else download.disabled=false;}catch(e){console.error(e);setStatus(e.message||'Could not load this PDF.');}}
+
+  function addCornerHandles(frame,onResize){
+    ['nw','ne','sw','se'].forEach(corner=>{
+      const handle=document.createElement('span');
+      handle.className='fill-pdf-resize-handle '+corner;
+      handle.setAttribute('aria-label','Resize');
+      handle.addEventListener('pointerdown',e=>{
+        e.preventDefault();e.stopPropagation();
+        const rect=frame.getBoundingClientRect();
+        const overlay=frame.parentElement.getBoundingClientRect();
+        const startX=e.clientX,startY=e.clientY;
+        const startW=rect.width,startH=rect.height;
+        const startLeft=rect.left-overlay.left,startTop=rect.top-overlay.top;
+        const sx=corner==='ne'||corner==='se'?1:-1;
+        const sy=corner==='sw'||corner==='se'?1:-1;
+        const move=ev=>{
+          const dx=(ev.clientX-startX)*sx,dy=(ev.clientY-startY)*sy;
+          const delta=(dx+dy)/2;
+          const factor=Math.max(.2,Math.min(4,(startW+delta)/Math.max(1,startW)));
+          const newW=Math.max(24,startW*factor),newH=Math.max(18,startH*factor);
+          frame.style.width=newW+'px';frame.style.height=newH+'px';
+          if(corner==='nw'||corner==='sw')frame.style.left=(startLeft+startW-newW)+'px';
+          if(corner==='nw'||corner==='ne')frame.style.top=(startTop+startH-newH)+'px';
+          if(onResize)onResize(newW/startW);
+        };
+        const stop=()=>{
+          window.removeEventListener('pointermove',move);
+          window.removeEventListener('pointerup',stop);
+          window.removeEventListener('pointercancel',stop);
+        };
+        window.addEventListener('pointermove',move);
+        window.addEventListener('pointerup',stop);
+        window.addEventListener('pointercancel',stop);
+      });
+      frame.appendChild(handle);
+    });
+  }
+  function placeStampOnPage(event,overlay,page){
+    const rect=overlay.getBoundingClientRect();
+    const natural=activeStamp?.natural||{width:1,height:1};
+    const width=Math.max(48,rect.width*.20);
+    const height=width*(natural.height/natural.width);
+    const x=Math.max(0,Math.min(rect.width-width,event.clientX-rect.left-width/2));
+    const y=Math.max(0,Math.min(rect.height-height,event.clientY-rect.top-height/2));
+    const frame=document.createElement('div');frame.className='fill-pdf-stamp-frame active';
+    frame.style.left=x+'px';frame.style.top=y+'px';frame.style.width=width+'px';frame.style.height=height+'px';
+    const img=document.createElement('img');img.src=pendingStampData;img.alt='Placed picture';img.draggable=false;frame.appendChild(img);
+    addCornerHandles(frame,(factor)=>{const w=parseFloat(frame.style.width)||width,h=parseFloat(frame.style.height)||height;const nw=w*factor,nh=h*factor;frame.style.width=nw+'px';frame.style.height=nh+'px';});
+    overlay.appendChild(frame);
+    const item={page,overlay,element:frame,image:img,natural,mime:stampMime};
+    stampItems.push(item);activeStamp=item;pendingStampData=null;
+    stampTools.hidden=false;
+    stampItems.forEach(x=>x.element.classList.toggle('active',x===item));
+    setStatus('Picture added. Drag it to reposition or use one of its four corner handles to resize.');
+    enableStampDrag(item);
+  }
+  function enableStampDrag(item){
+    let startX=0,startY=0,left=0,top=0;
+    item.element.addEventListener('pointerdown',e=>{
+      if(e.target.classList.contains('fill-pdf-resize-handle'))return;e.preventDefault();e.stopPropagation();activeStamp=item;
+      stampItems.forEach(x=>x.element.classList.toggle('active',x===item));
+      const r=item.element.getBoundingClientRect(),o=item.overlay.getBoundingClientRect();
+      startX=e.clientX;startY=e.clientY;left=r.left-o.left;top=r.top-o.top;
+      item.element.setPointerCapture(e.pointerId);
+    });
+    item.element.addEventListener('pointermove',e=>{
+      if(!item.element.hasPointerCapture(e.pointerId))return;
+      const maxX=item.overlay.clientWidth-item.element.offsetWidth;
+      const maxY=item.overlay.clientHeight-item.element.offsetHeight;
+      item.element.style.left=Math.max(0,Math.min(maxX,left+e.clientX-startX))+'px';
+      item.element.style.top=Math.max(0,Math.min(maxY,top+e.clientY-startY))+'px';
+    });
+    item.element.addEventListener('pointerup',e=>{if(item.element.hasPointerCapture(e.pointerId))item.element.releasePointerCapture(e.pointerId);});
+    item.element.addEventListener('pointercancel',e=>{if(item.element.hasPointerCapture(e.pointerId))item.element.releasePointerCapture(e.pointerId);});
+  }
+  addStampButton.addEventListener('click',()=>stampInput.click());
+  stampInput.addEventListener('change',async()=>{
+    const file=stampInput.files&&stampInput.files[0];if(!file)return;
+    if(!/^image\/(png|jpeg)$/.test(file.type)){setStatus('Please choose a PNG or JPG stamp image.');return;}
+    if(file.size>10*1024*1024){setStatus('Stamp image must be 10 MB or smaller.');return;}
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const image=new Image();
+      image.onload=()=>{pendingStampData=String(reader.result);stampMime=file.type;activeStamp={natural:{width:image.naturalWidth,height:image.naturalHeight}};setStatus('Stamp ready. Click inside the PDF where you want to place it.');};
+      image.onerror=()=>setStatus('Could not read that stamp image.');
+      image.src=String(reader.result);
+    };
+    reader.readAsDataURL(file);stampInput.value='';
+  });
+  removeStampButton.addEventListener('click',()=>{
+    if(!activeStamp)return;
+    activeStamp.element.remove();stampItems=stampItems.filter(x=>x!==activeStamp);activeStamp=stampItems[stampItems.length-1]||null;
+    stampTools.hidden=!activeStamp;
+    if(activeStamp){stampItems.forEach(x=>x.element.classList.toggle('active',x===activeStamp));}
+    setStatus('Stamp removed.');
+  });
+  const signatureStyles=[
+    {name:'Caveat',font:'500 82px "Caveat", cursive',sx:1.02,sy:1.02,slant:.05,rotate:-.01,tracking:0,weight:1,underline:false},
+    {name:'Caveat Bold',font:'700 78px "Caveat", cursive',sx:1.08,sy:1.02,slant:.08,rotate:0,tracking:0,weight:1,underline:false},
+    {name:'Dancing Script',font:'600 76px "Dancing Script", cursive',sx:1.04,sy:1.05,slant:.08,rotate:-.02,tracking:0,weight:1,underline:false},
+    {name:'Great Vibes',font:'400 82px "Great Vibes", cursive',sx:1.08,sy:1.08,slant:.03,rotate:-.02,tracking:0,weight:1,underline:false},
+    {name:'Pacifico',font:'400 70px "Pacifico", cursive',sx:1.02,sy:.96,slant:.02,rotate:0,tracking:0,weight:1,underline:false},
+    {name:'Satisfy',font:'400 78px "Satisfy", cursive',sx:1.06,sy:1.04,slant:.06,rotate:-.01,tracking:0,weight:1,underline:false},
+    {name:'Sacramento',font:'400 88px "Sacramento", cursive',sx:1.1,sy:1.06,slant:.02,rotate:-.015,tracking:0,weight:1,underline:false},
+    {name:'Kaushan Script',font:'400 70px "Kaushan Script", cursive',sx:1.02,sy:1,slant:.04,rotate:0,tracking:0,weight:1,underline:false},
+    {name:'Kalam',font:'400 76px "Kalam", cursive',sx:1,sy:1.04,slant:.02,rotate:.01,tracking:0,weight:1,underline:false},
+    {name:'Bad Script',font:'400 78px "Bad Script", cursive',sx:1.04,sy:1.06,slant:.08,rotate:-.01,tracking:0,weight:1,underline:false},
+    {name:'Indie Flower',font:'400 72px "Indie Flower", cursive',sx:1.04,sy:1,slant:.02,rotate:.015,tracking:0,weight:1,underline:false},
+    {name:'Architects Daughter',font:'400 68px "Architects Daughter", cursive',sx:1.02,sy:1.02,slant:.02,rotate:0,tracking:0,weight:1,underline:false},
+    {name:'Shadows Into Light',font:'400 76px "Shadows Into Light", cursive',sx:1.06,sy:1.04,slant:.02,rotate:.01,tracking:0,weight:1,underline:false},
+    {name:'Marck Script',font:'400 80px "Marck Script", cursive',sx:1.04,sy:1.02,slant:.04,rotate:-.01,tracking:0,weight:1,underline:false},
+    {name:'Permanent Marker',font:'400 66px "Permanent Marker", cursive',sx:1.04,sy:.96,slant:.02,rotate:0,tracking:0,weight:1,underline:false},
+    {name:'Rock Salt',font:'400 62px "Rock Salt", cursive',sx:1.12,sy:1.06,slant:.02,rotate:.01,tracking:0,weight:1,underline:false},
+    {name:'Caveat Slanted',font:'600 80px "Caveat", cursive',sx:1.12,sy:1.02,slant:.18,rotate:-.035,tracking:0,weight:1,underline:false},
+    {name:'Dancing Bold',font:'700 74px "Dancing Script", cursive',sx:1.02,sy:1.04,slant:.1,rotate:-.02,tracking:0,weight:1,underline:false}
+  ];
+  function drawTypedSignature(canvas, name, styleIndex, exportImage, inkColor){
+    if(!name.trim())return;
+    const style=signatureStyles[styleIndex]||signatureStyles[0];
+    let size=Number((style.font.match(/(\\d+)px/)||[])[1]||76);
+    size=Math.max(size,150);
+    const measure=document.createElement('canvas').getContext('2d');
+    measure.font=style.font.replace(/\\d+px/,size+'px');
+    const rawWidth=measure.measureText(name).width;
+    const tracking=(style.tracking||0)*size/76;
+    const w=Math.max(240,Math.ceil((rawWidth+Math.max(0,name.length-1)*tracking)*Math.max(.8,style.sx)+size*.8));
+    const h=Math.ceil(size*(1.9+(style.sy||1)*.25));
+    canvas.width=w;canvas.height=h;
+    const outCtx=canvas.getContext('2d');
+    outCtx.clearRect(0,0,w,h);
+    outCtx.save();
+    outCtx.translate(w/2,h*.58);
+    outCtx.rotate(style.rotate||0);
+    outCtx.transform(style.sx||1,0,style.slant||0,style.sy||1,0,0);
+    outCtx.font=style.font.replace(/\\d+px/,size+'px');
+    outCtx.fillStyle=inkColor||'#111827';
+    outCtx.strokeStyle=inkColor||'#111827';
+    outCtx.lineWidth=style.weight||1;
+    outCtx.textAlign='center';outCtx.textBaseline='middle';
+    if((style.weight||1)>1.35)outCtx.strokeText(name,0,0);
+    outCtx.fillText(name,0,0);
+    if(style.underline){
+      const tw=measure.measureText(name).width;
+      outCtx.beginPath();outCtx.lineWidth=Math.max(1,size*.012);
+      outCtx.moveTo(-tw*.48,size*.48);outCtx.quadraticCurveTo(0,size*.62,tw*.52,size*.43);outCtx.stroke();
+    }
+    outCtx.restore();
+    if(exportImage)return canvas.toDataURL('image/png');
+  }
+  function renderSignatureChoices(){
+    sigOptions.replaceChildren();
+    signatureStyles.forEach((style,index)=>{
+      const option=document.createElement('button');option.type='button';option.className='fill-pdf-signature-option';option.setAttribute('aria-pressed',index===selectedSigStyle?'true':'false');
+      const sample=document.createElement('span');sample.className='fill-pdf-signature-sample';sample.textContent=sigName.value.trim()||'Your Name';sample.style.font=style.font;if(document.fonts&&document.fonts.load)document.fonts.load(style.font,sample.textContent);sample.style.display='inline-block';sample.style.transform='skewX('+((style.slant||0)*-18)+'deg) rotate('+((style.rotate||0)*57.3)+'deg) scale('+((style.sx||1)*.92)+','+((style.sy||1)*.78)+')';sample.style.letterSpacing=(style.tracking||0)+'px';sample.style.fontWeight=(style.weight||1)>1.5?'700':'400';sample.style.textDecoration=style.underline?'underline':'none';
+      const label=document.createElement('small');label.textContent=style.name;option.append(sample,label);
+      option.addEventListener('click',()=>{selectedSigStyle=index;renderSignatureChoices();});sigOptions.appendChild(option);
+    });
+    sigUse.disabled=!sigName.value.trim();
+  }
+  function openSignature(){selectedSigStyle=0;sigName.value='';renderSignatureChoices();modal.classList.add('active');modal.setAttribute('aria-hidden','false');setTimeout(()=>sigName.focus(),30);}
   function closeSignature(){modal.classList.remove('active');modal.setAttribute('aria-hidden','true');}
-  sigClear.onclick=()=>{if(sigCtx){const r=sigCanvas.getBoundingClientRect();sigCtx.clearRect(0,0,r.width,r.height);}};
+  sigName.addEventListener('input',renderSignatureChoices);
+  sigClear.onclick=()=>{sigName.value='';renderSignatureChoices();sigName.focus();};
   sigCancel.onclick=closeSignature;
-  sigUse.onclick=()=>{if(!signatureTarget)return;signatureData=sigCanvas.toDataURL('image/png');const b=signatureTarget.button;b.classList.add('signed');b.textContent='';const img=document.createElement('img');img.src=signatureData;b.appendChild(img);signatureTarget.box.dataset.signature='1';signatureTarget.box.dataset.signatureData=signatureData;closeSignature();};
+  sigUse.onclick=async()=>{
+    if(!signatureTarget||!sigName.value.trim())return;
+    const selectedStyle=signatureStyles[selectedSigStyle]||signatureStyles[0];
+    if(document.fonts&&document.fonts.load){await document.fonts.load(selectedStyle.font,sigName.value.trim());}
+    /* Show white ink against the dark editing field, but retain black ink
+       for the actual exported PDF so it remains readable on paper. */
+    drawTypedSignature(sigCanvas,sigName.value.trim(),selectedSigStyle,true,'#ffffff');
+    const previewSignatureData=sigCanvas.toDataURL('image/png');
+    drawTypedSignature(sigCanvas,sigName.value.trim(),selectedSigStyle,true,'#111827');
+    signatureData=sigCanvas.toDataURL('image/png');
+    const b=signatureTarget.button;b.classList.add('signed');b.replaceChildren();
+    const art=document.createElement('div');art.className='fill-pdf-signature-art';
+    const img=document.createElement('img');img.src=previewSignatureData;img.alt='Typed signature';art.appendChild(img);b.appendChild(art);
+    signatureTarget.box.dataset.signature='1';signatureTarget.box.dataset.signatureData=signatureData;signatureTarget.box.dataset.signatureScale='1';signatureTarget.box.style.overflow='visible';
+    const boxW=Math.max(1,b.clientWidth),boxH=Math.max(1,b.clientHeight);
+    const naturalRatio=sigCanvas.width/Math.max(1,sigCanvas.height);
+    let artH=boxH*.84,artW=artH*naturalRatio;
+    if(artW>boxW*.92){artW=boxW*.92;artH=artW/naturalRatio;}
+    art.style.width=artW+'px';art.style.height=artH+'px';art.style.top=((boxH-artH)/2)+'px';
+    const baseArtWidth=artW;
+    addCornerHandles(art,()=>{const next=Math.max(.2,Math.min(4,(parseFloat(art.style.width)||baseArtWidth)/baseArtWidth));signatureTarget.box.dataset.signatureScale=String(next);});
+    closeSignature();
+  };
   async function bytesFromDataUrl(data){const res=await fetch(data);return new Uint8Array(await res.arrayBuffer());}
   function validate(){const missing=[];fields.forEach(f=>{if(!required(f.annotation))return;if(f.kind==='text'||f.kind==='choice'){if(!String(f.control.value||'').trim())missing.push(annotationLabel(f.annotation));}else if(f.kind==='checkbox'){if(!f.control.checked)missing.push(annotationLabel(f.annotation));}else if(f.kind==='radio'){const group=fields.filter(x=>x.kind==='radio'&&x.annotation.fieldName===f.annotation.fieldName);if(!group.some(x=>x.control.checked))missing.push(annotationLabel(f.annotation));}else if(f.kind==='signature'&&!f.box.dataset.signature)missing.push(annotationLabel(f.annotation));});return [...new Set(missing)];}
   async function save(){if(!sourceBytes)return;const missing=validate();if(missing.length){missing.forEach(n=>{const f=fields.find(x=>annotationLabel(x.annotation)===n);if(f)f.box.classList.add('required-empty');});setStatus('Please complete: '+missing.slice(0,5).join(', ')+(missing.length>5?'…':''));return;}
@@ -5679,12 +5961,29 @@ html.dark-mode .fill-pdf-modal-clear,html.dark-mode .fill-pdf-modal-cancel{backg
       function wrapPdfText(text,size,maxWidth){const words=String(text||'').split(/\s+/);const lines=[];let line='';for(const word of words){if(!word)continue;const test=line?line+' '+word:word;if(font.widthOfTextAtSize(test,size)<=maxWidth){line=test;}else{if(line)lines.push(line);line=word;}}if(line)lines.push(line);return lines;}
       for(const f of fields){if(!f.visual||f.kind!=='visual-text')continue;const value=String(f.control.value||'').trim();if(!value)continue;const pdfPage=doc.getPage(f.page.pageNumber-1);const [x,y,w,h]=f.pdfRect;const size=Math.max(9,Math.min(12,h>40?11:12));const maxWidth=Math.max(10,w-10);const lines=[];for(const part of value.split(/\r?\n/)){lines.push(...wrapPdfText(part,size,maxWidth));}const lineH=size*1.25;let yy=y+h-size-5;for(const line of lines){if(yy<y+3)break;pdfPage.drawText(line,{x:x+5,y:yy,size,font,color:PDFLib.rgb(0.10,0.14,0.18)});yy-=lineH;}}
       for(const f of fields){if(!f.visual||f.kind!=='checkbox'||!f.control.checked)continue;const pdfPage=doc.getPage(f.page.pageNumber-1);const [x,y,w,h]=f.pdfRect;pdfPage.drawText('✓',{x:x+2,y:y+2,size:Math.max(10,Math.min(16,h-3)),font,color:PDFLib.rgb(0.05,0.59,0.40)});}
+
+      // Uploaded stamps are positioned on the page overlay and exported at matching PDF coordinates.
+      for(const item of stampItems){
+        if(!item.element.isConnected)continue;
+        const overlayRect=item.overlay.getBoundingClientRect();
+        const imageRect=item.element.getBoundingClientRect();
+        const pageIndex=item.page.pageNumber-1;
+        const pdfPage=doc.getPage(pageIndex);
+        const pageSize=pdfPage.getSize();
+        const sx=pageSize.width/overlayRect.width,sy=pageSize.height/overlayRect.height;
+        const x=(imageRect.left-overlayRect.left)*sx;
+        const y=pageSize.height-(imageRect.bottom-overlayRect.top)*sy;
+        const w=imageRect.width*sx,h=imageRect.height*sy;
+        const bytes=await bytesFromDataUrl(item.image.src);
+        const embedded=item.mime==='image/jpeg'?await doc.embedJpg(bytes):await doc.embedPng(bytes);
+        pdfPage.drawImage(embedded,{x,y,width:w,height:h});
+      }
       // Signature widgets are drawn onto their original PDF field rectangles.
-      for(const f of fields){if(f.kind!=='signature'||!f.box.dataset.signatureData)continue;const pdfPage=doc.getPage(f.page.pageNumber-1);const rect=f.annotation.rect||[0,0,0,0];const x=Math.min(rect[0],rect[2]),y=Math.min(rect[1],rect[3]),w=Math.abs(rect[2]-rect[0]),h=Math.abs(rect[3]-rect[1]);const img=await doc.embedPng(await bytesFromDataUrl(f.box.dataset.signatureData));const dims=img.scale(1);const scale=Math.min(w/dims.width,h/dims.height);const iw=dims.width*scale,ih=dims.height*scale;pdfPage.drawImage(img,{x:x+(w-iw)/2,y:y+(h-ih)/2,width:iw,height:ih});}
+      for(const f of fields){if(f.kind!=='signature'||!f.box.dataset.signatureData)continue;const pdfPage=doc.getPage(f.page.pageNumber-1);const rect=f.annotation.rect||[0,0,0,0];const x=Math.min(rect[0],rect[2]),y=Math.min(rect[1],rect[3]),w=Math.abs(rect[2]-rect[0]),h=Math.abs(rect[3]-rect[1]);const img=await doc.embedPng(await bytesFromDataUrl(f.box.dataset.signatureData));/* Fit the complete signature inside the actual PDF field, preserving its proportions. */const maxW=Math.max(1,w*.96),maxH=Math.max(1,h*.86);const fitScale=Math.min(maxW/img.width,maxH/img.height);const scale=fitScale*Math.max(.5,Math.min(1.8,Number(f.box.dataset.signatureScale||1)));const iw=img.width*scale,ih=img.height*scale;pdfPage.drawImage(img,{x:x+w*.02,y:y+(h-ih)/2,width:iw,height:ih});}
       const out=await doc.save();const blob=new Blob([out],{type:'application/pdf'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(sourceFile?.name||'document.pdf').replace(/\.pdf$/i,'')+'-filled.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);setTimeout(reset,350);setStatus('PDF downloaded.');
     }catch(e){console.error(e);setStatus('Could not create the filled PDF. '+(e.message||''));}finally{download.disabled=false;}
   }
-  function reset(){sourceBytes=null;sourceFile=null;pdfDoc=null;fields=[];signatureTarget=null;signatureData=null;preview.replaceChildren();workspace.hidden=true;placeholder.hidden=false;area.classList.remove('has-file','drag-over');input.value='';download.disabled=false;setStatus('');notice.innerHTML='Fill the highlighted fields. Required fields are marked <strong>*</strong>.';}
+  function reset(){sourceBytes=null;sourceFile=null;pdfDoc=null;fields=[];signatureTarget=null;signatureData=null;pendingStampData=null;stampItems=[];activeStamp=null;stampTools.hidden=true;preview.replaceChildren();workspace.hidden=true;placeholder.hidden=false;placeholder.classList.remove('is-uploaded');area.classList.remove('has-file','drag-over');input.value='';download.disabled=false;setStatus('');notice.innerHTML='Fill the highlighted fields. Required fields are marked <strong>*</strong>.';}
   upload.addEventListener('click',e=>{e.stopPropagation();input.click();});
   area.addEventListener('click',e=>{if(!area.classList.contains('has-file')&&!e.target.closest('button'))input.click();});
   input.addEventListener('change',()=>loadFile(input.files&&input.files[0]));
