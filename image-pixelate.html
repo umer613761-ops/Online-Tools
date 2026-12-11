@@ -6649,7 +6649,7 @@ html.dark-mode .wr-before-after strong { color:#c3ccd5; }
    if(!strokeChanged)undoStack.pop();
    strokeChanged=false;
  }
- input.onchange=()=>{const f=input.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{base=document.createElement('canvas');base.width=im.naturalWidth;base.height=im.naturalHeight;base.getContext('2d').drawImage(im,0,0);undoStack.length=0;drawBase();panel.classList.add('wr-hidden');editor.classList.remove('wr-hidden');setMode('scroll');URL.revokeObjectURL(u)};im.onerror=()=>{URL.revokeObjectURL(u);input.value=''};im.src=u};
+ input.onchange=()=>{const f=input.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{base=document.createElement('canvas');base.width=im.naturalWidth;base.height=im.naturalHeight;base.getContext('2d').drawImage(im,0,0);undoStack.length=0;drawBase();panel.classList.add('wr-hidden');editor.classList.remove('wr-hidden');setMode(window.matchMedia('(min-width:701px)').matches?'pixelate':'scroll');URL.revokeObjectURL(u)};im.onerror=()=>{URL.revokeObjectURL(u);input.value=''};im.src=u};
  // Pointer events provide one consistent drag path for mouse, touch and pen.
  c.style.touchAction='pan-y';
  c.addEventListener('pointerdown',downFn);
@@ -6657,11 +6657,27 @@ html.dark-mode .wr-before-after strong { color:#c3ccd5; }
  window.addEventListener('pointerup',upFn);
  window.addEventListener('pointercancel',upFn);
  size.oninput=()=>pv.textContent=size.value;
- document.getElementById('pixelAll').onclick=()=>{selectionSnapshot=null;if(c.width&&c.height){saveUndo();pixelate({x:0,y:0,w:c.width,h:c.height})}};
+ document.getElementById('pixelAll').onclick=()=>{
+   if(!c.width||!c.height)return;
+   saveUndo();
+   const block=Math.max(2,+size.value||18);
+   const w=Math.max(1,Math.ceil(c.width/block));
+   const h=Math.max(1,Math.ceil(c.height/block));
+   const sample=document.createElement('canvas');
+   sample.width=w;sample.height=h;
+   const sampleCtx=sample.getContext('2d');
+   sampleCtx.imageSmoothingEnabled=true;
+   sampleCtx.drawImage(c,0,0,c.width,c.height,0,0,w,h);
+   ctx.save();
+   ctx.imageSmoothingEnabled=false;
+   ctx.clearRect(0,0,c.width,c.height);
+   ctx.drawImage(sample,0,0,w,h,0,0,c.width,c.height);
+   ctx.restore();
+ };
  document.getElementById('undoEdit').onclick=undo;
  document.getElementById('download').onclick=()=>c.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pixelated-image.png';a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);document.getElementById('reset').click()},1000)},'image/png');
  document.getElementById('reset').onclick=()=>{input.value='';base=null;undoStack.length=0;selectionSnapshot=null;panel.classList.remove('wr-hidden');editor.classList.add('wr-hidden')};
- setMode('scroll');
+ setMode(window.matchMedia('(min-width:701px)').matches?'pixelate':'scroll');
 })();
 </script>
 
